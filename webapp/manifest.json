@@ -1,0 +1,101 @@
+{
+  "_version": "1.7.0",
+  "sap.app": {
+    "id": "Transener.Operaciones.Penalidades",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "2.0.78"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "sourceTemplate": {
+      "id": "ui5template.basicSAPUI5ApplicationProject",
+      "version": "1.40.12",
+      "toolsId": "45fa2f24-9188-4ec0-a146-96f98dbc86fc"
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "transeneroperacionespenalties-Display": {
+          "semanticObject": "transeneroperacionespenalties",
+          "action": "Display",
+          "title": "{{flpTitle}}",
+          "icon": "sap-icon://shield",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "fullWidth": true,
+    "fullHeight": true,
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    },
+    "supportedThemes": [
+      "sap_hcb",
+      "sap_belize"
+    ]
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "Transener.Operaciones.Penalidades.views.Main.Main",
+      "type": "JS"
+    },
+    "dependencies": {
+      "minUI5Version": "1.126.0",
+      "libs": {
+        "sap.collaboration": {},
+        "sap.m": {},
+        "sap.ui.commons": {},
+        "sap.ui.comp": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {},
+        "sap.ui.table": {},
+        "sap.ushell": {},
+        "sap.uxap": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "Transener.Operaciones.Penalidades.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    }
+  },
+  "sap.platform.hcp": {
+    "uri": "",
+    "_version": "1.1.0"
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "TransenerOperacionesPenalidades"
+  }
+}
