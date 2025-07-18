@@ -15,7 +15,7 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
                     width: "100%",
                     content: [
                         new sap.ui.layout.Grid({
-                            defaultSpan: "XL4 L4 M4 S12",
+                            defaultSpan: "XL2 L2 M4 S12",
                             content: [
                                 new sap.m.VBox({
                                     items: [
@@ -51,6 +51,31 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
                                             iconFirst: true,
                                             type: "Emphasized",
                                             press: [oController.search, oController]
+                                        })
+                                    ]
+                                }),
+                                 new sap.m.VBox({
+                                    items: [
+                                        new sap.m.Label({
+                                            text: ""
+                                        }),
+                                        new sap.m.Button({
+                                            text: "{i18n>AdvancedFilter}",
+                                            tooltip: "{i18n>AdvancedFilter}",
+                                            icon: "sap-icon://filter",
+                                            iconFirst: true,
+                                            type: "Emphasized",
+                                            press: [oController.onOpenFilterDialog, oController]
+                                        }),new sap.m.Button({
+                                            text: "{i18n>ClearFilter}",
+                                            tooltip: "{i18n>ClearFilter}",
+                                            icon: "sap-icon://decline",
+                                            type: "Reject",
+                                            press: [oController.onClearFilters, oController],
+                                            visible: {
+                                                path: "filterModel>/",
+                                                formatter: oController.hasActiveFilters
+                                            }
                                         })
                                     ]
                                 })
@@ -107,7 +132,7 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
                         new sap.m.Button({
                             icon: "sap-icon://download",
                             iconFirst: true,
-                            text: "Asientos Definitivos",
+                            text: "Asientos Definitivos .",
                             visible:true,
                             press: [oController.asientosDefinitivos, oController]
                         }),

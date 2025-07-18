@@ -1,8 +1,3 @@
-const PREVISIONAL = 1;
-const CONFIRMAR_PREVISIONAL = 2;
-const DEFINITIVO = 3;
-const CONFIRMAR_DEFINITIVO = 4;
-
 sap.ui.define([
 	//ui
 	"sap/ui/core/mvc/Controller",
@@ -36,6 +31,11 @@ sap.ui.define([
 	PenalidadTablesService, AsientosService, oDataServices, testServices
 ) {
 	"use strict";
+
+	const PREVISIONAL = 1;
+    const CONFIRMAR_PREVISIONAL = 2;
+    const DEFINITIVO = 3;
+    const CONFIRMAR_DEFINITIVO = 4;
 	return Controller.extend("Transener.Operaciones.Penalidades.views.Main.Main", {
 
 		saveRows: new Set(),
@@ -43,8 +43,9 @@ sap.ui.define([
 		number: 2456,
 
 		onInit: function () {
-			var cUrl = this.getBaseURL(); //migracion CF
-
+			var cUrl = this.getBaseURL(); //migracion C
+			const oFilterModel = new sap.ui.model.json.JSONModel({});
+    this.getView().setModel(oFilterModel, "filterModel");
 			this._oTblLineas = sap.ui.core.Fragment.byId("TblLineas", "lineasTable");
 			this._oTblTransformadores = sap.ui.core.Fragment.byId("TblTransformadores", "transformadoresTable");
 			this._oTblEquiposReactivos = sap.ui.core.Fragment.byId("TblEquiposReactivos", "equiposReactivosTable");
@@ -473,7 +474,7 @@ sap.ui.define([
 			var savePromises = arrayRows.map(function (obj) {
 				return new Promise(function (resolve, reject) {
 					var table = obj.table;
-					delete(obj.table);
+					delete (obj.table);
 					switch (table) {
 					case "lineasTable":
 						NovedadService.saveLinea(obj, resolve, reject);
@@ -1307,7 +1308,150 @@ sap.ui.define([
 			} else {
 				MessageBoxHelper.showAlert("Advertencia", "Seleccione las fecha desde y hasta para realizar esta operación");
 			}
+		},
+		onOpenFilterDialog: function () {
+			if (!this._oFilterDialog) {
+			  this._oFilterDialog = sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.FilterDialog", this);
+			  this.getView().addDependent(this._oFilterDialog);
+			}
+		  
+			// Crear modelo si no existe
+			if (!this.getView().getModel("filterModel")) {
+			  var oFilterData = {};
+			  this.getView().setModel(new sap.ui.model.json.JSONModel(oFilterData), "filterModel");
+			}
+		  
+			this._oFilterDialog.open();
+		  },
+		  
+		  onFilterDialogCancel: function () {
+			this._oFilterDialog.close();
+		  },
+		  
+		  onApplyFilters: function () {
+			const oFilterModel = this.getView().getModel("filterModel");
+			const oData = oFilterModel.getData();
+		  
+			const mCampos = {
+				
+			  Stand:"Stand", 
+			  IdNovedad: "IdNovedad",
+			  IdCamessa: "Id_Cammesa",
+			  Tplnr: "Tplnr",
+			  Longitud: "Longitud",
+			  Clpenaliza: "Clpenaliza",
+			  Tiempo: "Tiempo",
+			  Tysal: "Tysal",
+			  Auth: "Auth",
+			  MontoPenalidad: "MontoPenalidad",
+			  ManualPena: "ManualPena",
+			  MontoRemunPerdida: "MontoRemunPerdida",
+			  ManualPerd: "ManualPerd",
+			  Observ: "Observ",
+			  UXT: "UXT",
+			  Terceros: "Terceros",
+			  Nemo: "Nemo",
+			  Region: "Region",
+			  Incendio: "Incendio",
+			  DescTf: "DescTf",
+			  Forzada: "Forzada",
+			  Tension: "Tension",
+			  Rest: "Rest",
+			  Rd: "Rd",
+			  UXTValor: "UXTValor",
+			  DIMA: "DIMA",
+			  Calculo_Supervision: "Calculo_Supervision"
+			};
+		  
+			const aFilters = [];
+		  
+			Object.keys(mCampos).forEach(key => {
+			  let value = oData[key];
+		  
+			  // Convertir "true"/"false" a boolean para los campos booleanos
+			  if (["ManualPena", "ManualPerd","UXT","Incendio","DescTf","Forzada"].includes(key)) {
+				if (value === "true") value = true;
+				else if (value === "false") value = false;
+				else value = ""; // Si está vacío, no aplicar filtro
+			  }
+		  
+			  if (value !== null && value !== undefined && value !== "") {
+				aFilters.push(new sap.ui.model.Filter(mCampos[key], sap.ui.model.FilterOperator.EQ, value));
+			  }
+			  
+			  
+			});
+		  
+			const aTables = [
+			  { fragmentId: "TblLineas", tableId: "lineasTable" },
+			  { fragmentId: "TblTransformadores", tableId: "transformadoresTable" },
+			  { fragmentId: "TblEquiposReactivos", tableId: "equiposReactivosTable" },
+			  { fragmentId: "TblConexiones", tableId: "conexionesTable" },
+			  { fragmentId: "TblAutomatismos", tableId: "automatismosTable" }
+			];
+		  
+			aTables.forEach(table => {
+			  const oTable = sap.ui.core.Fragment.byId(table.fragmentId, table.tableId);
+			  const oBinding = oTable.getBinding("rows");
+			  if (oBinding) {
+				oBinding.filter(aFilters.length > 0 ? new sap.ui.model.Filter(aFilters, true) : []);
+			  }
+			});
+		  
+			oFilterModel.refresh(true);
+			this._oFilterDialog.close();
+		  }
+		  
+		  ,
+		  
+		  onFilterDialogClose: function () {
+			// Opcional: limpiar inputs o lo que necesites
+		  },
+		  onClearFilters: function () {
+			const oFilterModel = this.getView().getModel("filterModel");
+			oFilterModel.setData({}); 
+		
+			const aTables = [
+				{ fragmentId: "TblLineas", tableId: "lineasTable" },
+				{ fragmentId: "TblTransformadores", tableId: "transformadoresTable" },
+				{ fragmentId: "TblEquiposReactivos", tableId: "equiposReactivosTable" },
+				{ fragmentId: "TblConexiones", tableId: "conexionesTable" },
+				{ fragmentId: "TblAutomatismos", tableId: "automatismosTable" }
+			];
+		
+			aTables.forEach(table => {
+				const oTable = sap.ui.core.Fragment.byId(table.fragmentId, table.tableId);
+				const oBinding = oTable?.getBinding("rows");
+				if (oBinding) {
+					oBinding.filter([]); 
+				}
+			});
 		}
+		,
+		hasActiveFilters: function (oFilterData) {
+            if (!oFilterData) 
+				{
+					return false;
+				}
+
+            return Object.values(oFilterData).some(function (v) {
+                return v !== null && v !== undefined && v !== "";
+            });
+        },
+		applyFiltersToTables: function (aTableRefs, aFilters) {
+			const oFilter = aFilters.length > 0 ? new sap.ui.model.Filter(aFilters, true) : [];
+		
+			aTableRefs.forEach(({ fragmentId, tableId }) => {
+				const oTable = sap.ui.core.Fragment.byId(fragmentId, tableId);
+				if (oTable) {
+					const oBinding = oTable.getBinding("rows");
+					if (oBinding) {
+						oBinding.filter(oFilter);
+					}
+				}
+			});
+		}
+		  
 
 	});
 });

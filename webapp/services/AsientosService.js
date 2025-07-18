@@ -1,14 +1,13 @@
-//TODO fix constants in another file
-const PREVISIONAL = 1;
-const CONFIRMAR_PREVISIONAL = 2;
-const DEFINITIVO = 3;
-const CONFIRMAR_DEFINITIVO = 4;
-
 sap.ui.define([
     "Transener/Operaciones/Penalidades/services/oDataServices"
 ], function (oDataServices) {
 
     "use strict";
+
+    const PREVISIONAL = 1;
+    const CONFIRMAR_PREVISIONAL = 2;
+    const DEFINITIVO = 3;
+    const CONFIRMAR_DEFINITIVO = 4;
 
     return {
 

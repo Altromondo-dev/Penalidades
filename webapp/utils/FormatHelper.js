@@ -226,6 +226,7 @@ sap.ui.define([
 				pattern: "HH:mm"
 			});
 			return formatter.format(date);
-		}
+		},
+		
 	};
 });

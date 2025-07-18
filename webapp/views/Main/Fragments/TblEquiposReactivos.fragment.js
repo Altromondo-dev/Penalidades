@@ -25,7 +25,7 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblEqu
 						label: "Id Camessa"
 					}
 				}),
-				oController.createColumn("Stand", sap.m.Input, "value", "equiposReactivosTable", {
+				oController.createColumn("Tplnr", sap.m.Input, "value", "equiposReactivosTable", {
 					input: {
 						width: "100%"
 					},
@@ -33,7 +33,7 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblEqu
 						label: "{i18n>Equipo}"
 					}
 				}),
-				oController.createColumn("Tplnr", sap.m.Input, "value", "equiposReactivosTable", {
+				oController.createColumn("Stand", sap.m.Input, "value", "equiposReactivosTable", {
 					input: {
 						width: "100%"
 					},

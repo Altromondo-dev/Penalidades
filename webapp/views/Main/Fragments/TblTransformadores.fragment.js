@@ -25,7 +25,7 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblTra
 						label: "Id Camessa"
 					}
 				}),
-				oController.createColumn("Tplnr", sap.m.Input, "value", "transformadoresTable", {
+				oController.createColumn("Stand", sap.m.Input, "value", "transformadoresTable", {
 					input: {
 						width: "100%"
 					},
@@ -209,7 +209,7 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblTra
 						label: "UXT Valor"
 					}
 				}),
-				oController.createColumn("Stand", sap.m.Input, "value", "transformadoresTable", {
+				oController.createColumn("Tplnr", sap.m.Input, "value", "transformadoresTable", {
 					input: {
 						width: "100%"
 					},
