@@ -170,8 +170,25 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.Filter
                 }),
                 new sap.ui.layout.form.FormElement({
                   label: "Nemo",
-                  fields: [new sap.m.Input({ value: "{filterModel>/Nemo}", placeholder: "Ingrese nemo" })]
-                }),
+                  fields: [
+                    new sap.m.ComboBox({
+                      width: "100%",
+                      placeholder: "Seleccione un NEMO",
+                      value: "{filterModel>/Nemo}",
+                      items: {
+                        path: "nemoModel>/",
+                        template: new sap.ui.core.Item({
+                          key: "{nemoModel>Nemo}",
+                          text: "{nemoModel>Nemo}"
+                        })
+                      },
+                      selectedKey: "{filterModel>/Nemo}",
+                      editable: true,
+                      showSecondaryValues: false
+                    })
+                  ]
+                })
+,                
               
                 new sap.ui.layout.form.FormElement({
                   label: "Tensión",

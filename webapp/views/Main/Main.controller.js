@@ -65,6 +65,14 @@ sap.ui.define([
 			this.getView().setModel(oFiltersModel, "Filters");
 			// Load services
 			OperacionesServices.loadServices();
+		
+			var nemoModel = this.getView().getModel("nemoModel");
+			if (!nemoModel) {
+				nemoModel = new sap.ui.model.json.JSONModel([]);
+				this.getView().setModel(nemoModel, "nemoModel");
+			}
+			
+
 		},
 
 		//INI migracion CF
@@ -882,6 +890,10 @@ sap.ui.define([
 		},
 
 		loadLineas: function (fechaDesde, fechaHasta) {
+			const nemoModel = this.getView().getModel("nemoModel")
+			var existingData = nemoModel.getData();
+			var existingIds = new Set(existingData.map(el => el.Nemo));
+			var newData = [];
 			var that = this;
 			var filters = [new sap.ui.model.Filter({
 				path: "Empresa",
@@ -917,19 +929,27 @@ sap.ui.define([
 				var jsonModel = component.byId("App").getModel("PenalidadData");
 				var results = res.results;
 				results.forEach(function (el) {
-					el.Penalidad = PenalidadHelper.calcPenalidadLinea(el);
-					el.FechaIndis = el.FechaIndis ? new Date(el.FechaIndis.getTime() + el.FechaIndis.getTimezoneOffset() * 60 * 1000) : null;
-					el.FechaDispo = el.FechaDispo ? new Date(el.FechaDispo.getTime() + el.FechaDispo.getTimezoneOffset() * 60 * 1000) : null;
-					el.MontoPenalidad = that.floatFormat(el.MontoPenalidad);
-					el.MontoRemunPerdida = that.floatFormat(el.MontoRemunPerdida);
-					el.UXTValor = that.floatFormat(el.UXTValor);
-					el.DIMA = that.floatFormat(el.DIMA);
-					//Issue 28 - cambio formato tiempo, km y rest
-					el.Tiempo = that.floatFormat(el.Tiempo);
-					el.Rest = that.floatFormat(el.Rest);
-					el.Longitud = that.floatFormat(el.Longitud);
-					el.Auth = el.Auth === "S" ? "Si" : "No" ;
+
+					if (!existingIds.has(el.Nemo)) {
+						// Aplicar mismo procesamiento que ya hacés
+						el.Penalidad = PenalidadHelper.calcPenalidadLinea(el);
+						el.FechaIndis = el.FechaIndis ? new Date(el.FechaIndis.getTime() + el.FechaIndis.getTimezoneOffset() * 60 * 1000) : null;
+						el.FechaDispo = el.FechaDispo ? new Date(el.FechaDispo.getTime() + el.FechaDispo.getTimezoneOffset() * 60 * 1000) : null;
+						el.MontoPenalidad = that.floatFormat(el.MontoPenalidad);
+						el.MontoRemunPerdida = that.floatFormat(el.MontoRemunPerdida);
+						el.UXTValor = that.floatFormat(el.UXTValor);
+						el.DIMA = that.floatFormat(el.DIMA);
+						el.Tiempo = that.floatFormat(el.Tiempo);
+						el.Rest = that.floatFormat(el.Rest);
+						el.Longitud = that.floatFormat(el.Longitud);
+						el.Auth = el.Auth === "S" ? "Si" : "No";
+				
+						  newData.push(el);
+        existingIds.add(el.Nemo); 
+					}
 				});
+
+				nemoModel.setData(existingData.concat(newData));
 				jsonModel.setProperty("/PenalidadesLineas", results);
 				that._oTblLineas.bindRows("PenalidadData>/PenalidadesLineas");
 				var pageModel = that.getView().getModel();
