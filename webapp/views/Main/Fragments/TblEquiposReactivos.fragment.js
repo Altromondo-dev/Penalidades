@@ -1,7 +1,7 @@
 sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblEquiposReactivos", {
 	createContent: function (oController) {
 		return new sap.ui.table.Table({
-			visibleRowCount: 10,
+			visibleRowCount: 20,
 			visibleRowCountMode: sap.ui.table.VisibleRowCountMode.Fixed,
 			id: this.createId("equiposReactivosTable"),
 			busy: "{/busy}",
@@ -177,27 +177,27 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblEqu
 						label: "{i18n>DescuentaTF}"
 					}
 				}),
-				oController.createColumn("CodTipo", sap.m.Select, "selectedKey", "equiposReactivosTable", {
-					input: {
-						width: "100%",
-						layoutData: new sap.m.FlexItemData({
-							growFactor: 1
-						}),
-						items: {
-							path: "TiposSet>/TiposSet",
-							template: new sap.ui.core.Item({
-								key: "{TiposSet>CodigoTipo}",
-								text: "{TiposSet>DescTipo}"
-							})
-						}
-					},
-					text: {
-						text: {
-							parts: ["PenalidadData>CodigoTipo", "TiposSet>/TiposSet"],
-							formatter: oController.getDescFromSet("Tipo")
-						}
-					}
-				}),
+				// oController.createColumn("CodTipo", sap.m.Select, "selectedKey", "equiposReactivosTable", {
+				// 	input: {
+				// 		width: "100%",
+				// 		layoutData: new sap.m.FlexItemData({
+				// 			growFactor: 1
+				// 		}),
+				// 		items: {
+				// 			path: "TiposSet>/TiposSet",
+				// 			template: new sap.ui.core.Item({
+				// 				key: "{TiposSet>CodigoTipo}",
+				// 				text: "{TiposSet>DescTipo}"
+				// 			})
+				// 		}
+				// 	},
+				// 	text: {
+				// 		text: {
+				// 			parts: ["PenalidadData>CodigoTipo", "TiposSet>/TiposSet"],
+				// 			formatter: oController.getDescFromSet("Tipo")
+				// 		}
+				// 	}
+				// }),
 				oController.createTextColumn("Forzada", sap.m.CheckBox, "selected", "equiposReactivosTable", {
 					input: {
 						width: "100%"

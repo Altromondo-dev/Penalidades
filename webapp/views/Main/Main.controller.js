@@ -300,16 +300,21 @@ sap.ui.define([
 		},
 
 		floatFormat: function (value) {
-			var oFloatNumberFormat = NumberFormat.getFloatInstance({
+			if (value === null || value === undefined || isNaN(value)) {
+				return "";
+			}
+		
+			var oFloatNumberFormat = sap.ui.core.format.NumberFormat.getFloatInstance({
 				groupingEnabled: true,
 				groupingSeparator: ".",
-				maxFractionDigits: 2,
+				decimalSeparator: ",",
 				minFractionDigits: 2,
-				decimalSeparator: ","
+				maxFractionDigits: 2
 			}, sap.ui.getCore().getConfiguration().getLocale());
-			return oFloatNumberFormat.format(value);
+		
+			return oFloatNumberFormat.format(parseFloat(value));
 		},
-
+		
 		formatCurrency: function (amount, currencyKey) {
 			return FormatHelper.formatCurrency(amount, currencyKey);
 		},
@@ -890,10 +895,6 @@ sap.ui.define([
 		},
 
 		loadLineas: function (fechaDesde, fechaHasta) {
-			const nemoModel = this.getView().getModel("nemoModel")
-			var existingData = nemoModel.getData();
-			var existingIds = new Set(existingData.map(el => el.Nemo));
-			var newData = [];
 			var that = this;
 			var filters = [new sap.ui.model.Filter({
 				path: "Empresa",
@@ -929,9 +930,6 @@ sap.ui.define([
 				var jsonModel = component.byId("App").getModel("PenalidadData");
 				var results = res.results;
 				results.forEach(function (el) {
-
-					if (!existingIds.has(el.Nemo)) {
-						// Aplicar mismo procesamiento que ya hacés
 						el.Penalidad = PenalidadHelper.calcPenalidadLinea(el);
 						el.FechaIndis = el.FechaIndis ? new Date(el.FechaIndis.getTime() + el.FechaIndis.getTimezoneOffset() * 60 * 1000) : null;
 						el.FechaDispo = el.FechaDispo ? new Date(el.FechaDispo.getTime() + el.FechaDispo.getTimezoneOffset() * 60 * 1000) : null;
@@ -942,14 +940,8 @@ sap.ui.define([
 						el.Tiempo = that.floatFormat(el.Tiempo);
 						el.Rest = that.floatFormat(el.Rest);
 						el.Longitud = that.floatFormat(el.Longitud);
-						el.Auth = el.Auth === "S" ? "Si" : "No";
-				
-						  newData.push(el);
-        existingIds.add(el.Nemo); 
-					}
+					el.Auth = el.Auth === "S" ? "Si" : "No" ;
 				});
-
-				nemoModel.setData(existingData.concat(newData));
 				jsonModel.setProperty("/PenalidadesLineas", results);
 				that._oTblLineas.bindRows("PenalidadData>/PenalidadesLineas");
 				var pageModel = that.getView().getModel();

@@ -93,27 +93,21 @@ sap.ui.define([
         },
 
 		saveLinea: function (data, onSuccessCallback, onErrorCallback) {
-			delete(data.__metadata);
-			delete(data.Penalidad);
+			delete data.__metadata;
+			delete data.Penalidad;
 			data.Auth = data.Auth === "Si" ? "S" : "N" ;
-			data.MontoPenalidad = data.MontoPenalidad.replaceAll(".", "");
-			data.MontoPenalidad = data.MontoPenalidad.replace(",", ".");
-			data.MontoRemunPerdida = data.MontoRemunPerdida.replaceAll(".", "");
-			data.MontoRemunPerdida = data.MontoRemunPerdida.replace(",", ".");
-			data.UXTValor = data.UXTValor.replaceAll(".", "");
-			data.UXTValor = data.UXTValor.replace(",", ".");
-			data.DIMA = data.DIMA.replaceAll(".", "");
-			data.DIMA = data.DIMA.replace(",", ".");
-			data.Longitud = data.Longitud.replaceAll(".", "");
-			data.Longitud = data.Longitud.replace(",", ".");
-			data.Rest = data.Rest.replaceAll(".", "");
-			data.Rest = data.Rest.replace(",", ".");
-			data.Tiempo = data.Tiempo.replaceAll(".", "");
-			data.Tiempo = data.Tiempo.replace(",", ".");			
+			data.MontoPenalidad = this.convertToPlainUSNumberString(data.MontoPenalidad);
+			data.MontoRemunPerdida = this.convertToPlainUSNumberString(data.MontoRemunPerdida);
+			data.UXTValor = this.convertToPlainUSNumberString(data.UXTValor);
+			data.DIMA = this.convertToPlainUSNumberString(data.DIMA);
+			data.Longitud = this.convertToPlainUSNumberString(data.Longitud);
+			data.Rest = this.convertToPlainUSNumberString(data.Rest);
+			data.Tiempo = this.convertToPlainUSNumberString(data.Tiempo);
+			
 			var odataModel = oDataServices.getModel();
 			odataModel.create("/NovedadesLineasSet", data, {
 				success: onSuccessCallback,
-				error: onErrorCallback,
+				error: onErrorCallback
 			});
 		},
 		saveTransformador: function (data, onSuccessCallback, onErrorCallback) {
@@ -202,7 +196,18 @@ sap.ui.define([
                 success: onSuccessCallback,
                 error: onErrorCallback,
             });
-        }
+        },
+		convertToPlainUSNumberString: function (europeanStr) {
+			if (!europeanStr) return "";
+		
+			// Eliminar separadores de miles (puntos)
+			// Reemplazar la coma decimal por punto
+			const plainUSStr = europeanStr.replaceAll(".", "").replace(",", ".");
+		
+			return plainUSStr;
+		}
+		
+		
         
 	};
 });

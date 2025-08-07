@@ -1,7 +1,7 @@
 sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblConexiones", {
 	createContent: function (oController) {
 		return new sap.ui.table.Table({
-			visibleRowCount: 10,
+			visibleRowCount: 20,
 			visibleRowCountMode: sap.ui.table.VisibleRowCountMode.Fixed,
 			id: this.createId("conexionesTable"),
 			busy: "{/busy}",
