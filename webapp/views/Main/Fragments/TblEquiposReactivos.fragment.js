@@ -1,8 +1,8 @@
 sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblEquiposReactivos", {
 	createContent: function (oController) {
 		return new sap.ui.table.Table({
-			visibleRowCount: 20,
-			visibleRowCountMode: sap.ui.table.VisibleRowCountMode.Fixed,
+			visibleRowCount: 10,
+			visibleRowCountMode: sap.ui.table.VisibleRowCountMode.Interactive,
 			id: this.createId("equiposReactivosTable"),
 			busy: "{/busy}",
 			busyIndicatorDelay: 0,
@@ -42,8 +42,9 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblEqu
 					}
 				}),
 				oController.createColumn("Potencia", sap.m.Input, "value", "equiposReactivosTable", {
-					input: {
-						width: "100%"
+					class: {
+						width: "100%",
+						change: oController.formatInputAsFloatEU.bind(oController)
 					}
 				}),
 				oController.createColumn("FechaIndis", sap.m.DateTimePicker, "dateValue", "equiposReactivosTable", {
@@ -61,7 +62,7 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblEqu
 					},
 					column: {
 						label: "{i18n>FS}",
-						width: "155px"
+						width: "160px"
 					}
 				}),
 				oController.createColumn("FechaDispo", sap.m.DateTimePicker, "dateValue", "equiposReactivosTable", {
@@ -79,12 +80,13 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblEqu
 					},
 					column: {
 						label: "{i18n>ES}",
-						width: "155px"
+						width: "160px"
 					}
 				}),
 				oController.createTextColumn("Tiempo", sap.m.Input, "value", "equiposReactivosTable", {
-					input: {
-						width: "100%"
+					class: {
+						width: "100%",
+						change: oController.formatInputAsFloatEU.bind(oController)
 					}
 				}),
 				oController.createColumn("Tysal", sap.m.Input, "value", "equiposReactivosTable", {
@@ -104,8 +106,9 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblEqu
 					}
 				}),
 				oController.createColumn("MontoPenalidad", sap.m.Input, "value", "equiposReactivosTable", {
-					input: {
-						width: "100%"
+					class: {
+						width: "100%",
+						change: oController.formatInputAsFloatEU.bind(oController)
 					},
 					text: {
 						text: {
@@ -122,8 +125,9 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblEqu
 					}
 				}),
 				oController.createColumn("MontoRemunPerdida", sap.m.Input, "value", "equiposReactivosTable", {
-					input: {
-						width: "100%"
+					class: {
+						width: "100%",
+						change: oController.formatInputAsFloatEU.bind(oController)
 					},
 					text: {
 						text: {
@@ -139,18 +143,18 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblEqu
 						text: "{= ${PenalidadData>ManualPerd} ? 'Si' : 'No'}"
 					}
 				}),
-				oController.createColumn("Observ", sap.m.Input, "value", "equiposReactivosTable", {
-					input: {
-						width: "100%"
-					},
+				oController.createColumn("Observ", sap.m.Text, "text", "conexionesTable", {
 					column: {
 						label: "{i18n>Observaciones}",
-						width: "160px"
+						width: "250px"
 					},
-					event: {
-						onclick: "onClick"
+					text: {
+						text: "{PenalidadData>Observ}",
+						wrapping: false,
+						tooltip: "{PenalidadData>Observ}" // <-- muestra todo el contenido al pasar el mouse
 					}
-				}, true),
+				}),
+				
 				oController.createColumn("Terceros", sap.m.Input, "value", "equiposReactivosTable", {
 					input: {
 						width: "100%"
@@ -210,8 +214,9 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblEqu
 					}
 				}),
 				oController.createColumn("Rest", sap.m.Input, "value", "equiposReactivosTable", {
-					input: {
-						width: "100%"
+					class: {
+						width: "100%",
+						change: oController.formatInputAsFloatEU.bind(oController)
 					}
 				}),
 				oController.createColumn("UXT", sap.m.CheckBox, "selected", "equiposReactivosTable", {
@@ -226,8 +231,9 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblEqu
 					}
 				}),
 				oController.createColumn("UXTValor", sap.m.Input, "value", "equiposReactivosTable", {
-					input: {
-						width: "100%"
+					class: {
+						width: "100%",
+						change: oController.formatInputAsFloatEU.bind(oController)
 					},
 					text: {
 						text: {
@@ -239,8 +245,9 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblEqu
 					}
 				}),
 				oController.createColumn("DIMA", sap.m.Input, "value", "equiposReactivosTable", {
-					input: {
-						width: "100%"
+					class: {
+						width: "100%",
+						change: oController.formatInputAsFloatEU.bind(oController)
 					},
 					text: {
 						text: {

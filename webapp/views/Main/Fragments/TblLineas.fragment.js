@@ -1,8 +1,8 @@
 sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblLineas", {
 	createContent: function (oController) {
 		return new sap.ui.table.Table({
-			visibleRowCount: 20,
-			visibleRowCountMode: sap.ui.table.VisibleRowCountMode.Fixed,
+			visibleRowCount: 10,
+			visibleRowCountMode: sap.ui.table.VisibleRowCountMode.Interactive,
 			id: this.createId("lineasTable"),
 			busy: "{/busy}",
 			busyIndicatorDelay: 0,
@@ -30,17 +30,20 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblLin
 						width: "100%"
 					},
 					column: {
-						label: "{i18n>Nombre}"
+						label: "{i18n>Nombre}",
+						width: "180px"
 					}
 				}),
 				oController.createColumn("Longitud", sap.m.Input, "value", "lineasTable", {
-					input: {
-						width: "100%"
+					class: {
+						width: "100%",
+						change: oController.formatInputAsFloatEU.bind(oController)
 					},
 					column: {
 						label: "{i18n>KM}"
 					}
 				}),
+				
 				oController.createColumn("Clpenaliza", sap.m.Input, "value", "lineasTable", {
 					input: {
 						width: "100%"
@@ -64,7 +67,7 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblLin
 					},
 					column: {
 						label: "{i18n>FS}",
-						width: "155px"
+						width: "180px"
 					}
 				}),
 				oController.createColumn("FechaDispo", sap.m.DateTimePicker, "dateValue", "lineasTable", {
@@ -82,12 +85,13 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblLin
 					},
 					column: {
 						label: "{i18n>ES}",
-						width: "155px"
+						width: "180px"
 					}
 				}),
 				oController.createTextColumn("Tiempo", sap.m.Input, "value", "lineasTable", {
-					input: {
-						width: "100%"
+					class: {
+						width: "100%",
+						change: oController.formatInputAsFloatEU.bind(oController)
 					}
 				}),
 				oController.createColumn("Tysal", sap.m.Input, "value", "lineasTable", {
@@ -107,8 +111,9 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblLin
 					}
 				}),
 				oController.createColumn("MontoPenalidad", sap.m.Input, "value", "lineasTable", {
-					input: {
-						width: "100%"
+					class: {
+						width: "100%",
+						change: oController.formatInputAsFloatEU.bind(oController)
 					},
 					text: {
 						text: {
@@ -128,8 +133,9 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblLin
 					}
 				}),
 				oController.createColumn("MontoRemunPerdida", sap.m.Input, "value", "lineasTable", {
-					input: {
-						width: "100%"
+					class: {
+						width: "100%",
+						change: oController.formatInputAsFloatEU.bind(oController)
 					},
 					text: {
 						text: {
@@ -148,18 +154,18 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblLin
 						label: "Manual Remuneración"
 					}
 				}),
-				oController.createColumn("Observ", sap.m.Input, "value", "lineasTable", {
-					input: {
-						width: "100%"
-					},
+				oController.createColumn("Observ", sap.m.Text, "text", "conexionesTable", {
 					column: {
 						label: "{i18n>Observaciones}",
-						width: "160px"
+						width: "200px"
 					},
-					event: {
-						onclick: "onClick"
+					text: {
+						text: "{PenalidadData>Observ}",
+						wrapping: false,
+						tooltip: "{PenalidadData>Observ}" //
 					}
-				}, true),
+				}),
+				
 				oController.createColumn("UXT", sap.m.CheckBox, "selected", "lineasTable", {
 					input: {
 						width: "100%"

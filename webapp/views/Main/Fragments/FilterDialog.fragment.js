@@ -42,6 +42,10 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.Filter
                   fields: [new sap.m.Input({ value: "{filterModel>/Tplnr}", placeholder: "Ingrese Equipo" })]
                 }),
                 new sap.ui.layout.form.FormElement({
+                  label: "Observ",
+                  fields: [new sap.m.Input({ value: "{filterModel>/Observ}", placeholder: "Ingrese observacion" })]
+                }),
+                new sap.ui.layout.form.FormElement({
                   label: "Categoría",
                   fields: [
                     new sap.m.ComboBox({
@@ -171,18 +175,18 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.Filter
                 new sap.ui.layout.form.FormElement({
                   label: "Nemo",
                   fields: [
-                    new sap.m.ComboBox({
+                    new sap.m.MultiComboBox({
                       width: "100%",
                       placeholder: "Seleccione un NEMO",
-                      value: "{filterModel>/Nemo}",
+                      selectedKeys: "{path:'filterModel>/Nemo', mode:'TwoWay'}",
                       items: {
-                        path: "nemoModel>/",
+                        path: "NemoSet>/",
                         template: new sap.ui.core.Item({
-                          key: "{nemoModel>Nemo}",
-                          text: "{nemoModel>Nemo}"
+                          key: "{NemoSet>NemoId}",
+                          text: "{NemoSet>NemoId}"
                         })
                       },
-                      selectedKey: "{filterModel>/Nemo}",
+    
                       editable: true,
                       showSecondaryValues: false
                     })

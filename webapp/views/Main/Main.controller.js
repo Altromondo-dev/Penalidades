@@ -16,6 +16,7 @@ sap.ui.define([
 	"Transener/Operaciones/Penalidades/utils/i18nTranslationHelper",
 	"Transener/Operaciones/Penalidades/utils/PenalidadHelper",
 	"Transener/Operaciones/Penalidades/utils/UploadXlsxHelper",
+	"Transener/Operaciones/Penalidades/utils/ModelHelper",
 	//models
 	"Transener/Operaciones/Penalidades/model/Penalidad",
 	//services
@@ -24,18 +25,20 @@ sap.ui.define([
 	"Transener/Operaciones/Penalidades/services/PenalidadTablesService",
 	"Transener/Operaciones/Penalidades/services/AsientosService",
 	"Transener/Operaciones/Penalidades/services/oDataServices",
-	"Transener/Operaciones/Penalidades/services/testServices"
+	"Transener/Operaciones/Penalidades/services/testServices",
+	"sap/ui/model/Filter",
+	"sap/ui/model/FilterOperator",
 ], function (
-	Controller, Export, ExportCsv, FilterProcessor, JSONModel, NumberFormat, MessageToast, NavigationHelper, FormatHelper, FioriComponentHelper, 
-	ValidateHelper, MessageBoxHelper, i18nTranslationHelper, PenalidadHelper, UploadXlsxHelper, Penalidad, NovedadService, OperacionesServices, 
-	PenalidadTablesService, AsientosService, oDataServices, testServices
+	Controller, Export, ExportCsv, FilterProcessor, JSONModel, NumberFormat, MessageToast, NavigationHelper, FormatHelper, FioriComponentHelper,
+	ValidateHelper, MessageBoxHelper, i18nTranslationHelper, PenalidadHelper, UploadXlsxHelper, ModelHelper, Penalidad, NovedadService, OperacionesServices,
+	PenalidadTablesService, AsientosService, oDataServices, testServices, Filter, FilterOperator
 ) {
 	"use strict";
 
 	const PREVISIONAL = 1;
-    const CONFIRMAR_PREVISIONAL = 2;
-    const DEFINITIVO = 3;
-    const CONFIRMAR_DEFINITIVO = 4;
+	const CONFIRMAR_PREVISIONAL = 2;
+	const DEFINITIVO = 3;
+	const CONFIRMAR_DEFINITIVO = 4;
 	return Controller.extend("Transener.Operaciones.Penalidades.views.Main.Main", {
 
 		saveRows: new Set(),
@@ -45,7 +48,7 @@ sap.ui.define([
 		onInit: function () {
 			var cUrl = this.getBaseURL(); //migracion C
 			const oFilterModel = new sap.ui.model.json.JSONModel({});
-    this.getView().setModel(oFilterModel, "filterModel");
+			this.getView().setModel(oFilterModel, "filterModel");
 			this._oTblLineas = sap.ui.core.Fragment.byId("TblLineas", "lineasTable");
 			this._oTblTransformadores = sap.ui.core.Fragment.byId("TblTransformadores", "transformadoresTable");
 			this._oTblEquiposReactivos = sap.ui.core.Fragment.byId("TblEquiposReactivos", "equiposReactivosTable");
@@ -65,35 +68,42 @@ sap.ui.define([
 			this.getView().setModel(oFiltersModel, "Filters");
 			// Load services
 			OperacionesServices.loadServices();
-		
+
 			var nemoModel = this.getView().getModel("nemoModel");
 			if (!nemoModel) {
 				nemoModel = new sap.ui.model.json.JSONModel([]);
 				this.getView().setModel(nemoModel, "nemoModel");
 			}
-			
+
 
 		},
+	     getBaseURL: function () {
+                const oComponent = this.getOwnerComponent();
 
-		//INI migracion CF
-		getBaseURL: function () { 
-            var appId  = this.getOwnerComponent().getManifestEntry("/sap.app/id"); 
+                const appId = oComponent.getManifestEntry("/sap.app/id");
+                const appPath = appId.replaceAll(".", "/");
+                const appModulePath = jQuery.sap.getModulePath(appPath);
 
-            var appPath = appId.replaceAll(".", "/"); 
-            var appModulePath = jQuery.sap.getModulePath(appPath); 
-             
-            var jsonModel = sap.ui.getCore().getModel("appCurrentInfo"); 
-            //checks if the model exists 
-            if (!jsonModel) { 
-                jsonModel = new sap.ui.model.json.JSONModel(); 
-                jsonModel.setSizeLimit(9999); 
-                jsonModel.appUrl = appModulePath; 
-                sap.ui.getCore().setModel(jsonModel, "appCurrentInfo"); 
-                //initilializing = appModulePath;  
-                jsonModel.setData({}); 
-            } 
-            return appModulePath;
-        }, 
+                let jsonModel = sap.ui.getCore().getModel("appCurrentInfo");
+
+                if (!jsonModel) {
+                    jsonModel = new sap.ui.model.json.JSONModel();
+                    jsonModel.setSizeLimit(9999);
+
+                    const sVersion = oComponent.getManifestEntry("/sap.app/applicationVersion/version");
+
+                    jsonModel.setData({
+                        appUrl: appModulePath,
+                        version: sVersion
+                    });
+
+                    sap.ui.getCore().setModel(jsonModel, "appCurrentInfo");
+                    this.getView().setModel(jsonModel, "appCurrentInfo")
+                }
+
+                return appModulePath;
+            },
+
 		//FIN migracion CF
 
 		onAfterRendering: function () {
@@ -107,24 +117,26 @@ sap.ui.define([
 			this.getView().setModel(oNewModel, "oModelIdentificationTable");
 			let oSelectedKey = oEvt.getSource().getSelectedKey();
 			switch (oSelectedKey) {
-			case "transformadoresTable":
-				this.getView().getModel("oModelIdentificationTable").setProperty("/CurrentTable", "tblTransformadores");
-				break;
-			case "equiposReactivosTable":
-				this.getView().getModel("oModelIdentificationTable").setProperty("/CurrentTable", "tblEquipoReactivo");
-				break;
-			case "conexionesTable":
-				this.getView().getModel("oModelIdentificationTable").setProperty("/CurrentTable", "tblConexiones");
-				break;
-			case "automatismosTable":
-				this.getView().getModel("oModelIdentificationTable").setProperty("/CurrentTable", "tblAutomatismos");
-				break;
-			default:
-				this.getView().getModel("oModelIdentificationTable").setProperty("/CurrentTable", "tblLineas");
+				case "transformadoresTable":
+					this.getView().getModel("oModelIdentificationTable").setProperty("/CurrentTable", "tblTransformadores");
+					break;
+				case "equiposReactivosTable":
+					this.getView().getModel("oModelIdentificationTable").setProperty("/CurrentTable", "tblEquipoReactivo");
+					break;
+				case "conexionesTable":
+					this.getView().getModel("oModelIdentificationTable").setProperty("/CurrentTable", "tblConexiones");
+					break;
+				case "automatismosTable":
+					this.getView().getModel("oModelIdentificationTable").setProperty("/CurrentTable", "tblAutomatismos");
+					break;
+				default:
+					this.getView().getModel("oModelIdentificationTable").setProperty("/CurrentTable", "tblLineas");
 			}
 		},
 
 		loadTables: function () {
+			this.loadNemos()
+
 			let oFiltersModel = this.getView().getModel("Filters");
 			let oFilters = oFiltersModel.getData();
 			this.getView().getModel().setProperty("/busy", true);
@@ -140,63 +152,78 @@ sap.ui.define([
 			var classOptions = {
 				visible: "{/editMode}",
 				customData: [
-					new sap.ui.core.CustomData({
-						key: "table",
-						value: tableName
-					}),
-					new sap.ui.core.CustomData({
-						key: "prevValue",
-						value: "{PenalidadData>" + property + "}"
-					}),
-					new sap.ui.core.CustomData({
-						key: "propertyName",
-						value: property
-					})
+					new sap.ui.core.CustomData({ key: "table", value: tableName }),
+					new sap.ui.core.CustomData({ key: "prevValue", value: "{PenalidadData>" + property + "}" }),
+					new sap.ui.core.CustomData({ key: "propertyName", value: property })
 				]
 			};
+
 			let sControlClassName = Class.getMetadata().getName();
 			let oEvent = "";
+
 			switch (sControlClassName) {
-			case "sap.m.Input":
-			case "sap.m.DateTimePicker":
-				oEvent = "change";
-				break;
-			case "sap.m.CheckBox":
-				oEvent = "select";
-				break;
-			default:
-				oEvent = "change";
+				case "sap.m.Input":
+				case "sap.m.DateTimePicker":
+					oEvent = "change";
+					break;
+				case "sap.m.CheckBox":
+					oEvent = "select";
+					break;
+				default:
+					oEvent = "change";
 			}
-			classOptions[oEvent] = [this.changedRow, this];
+
+			// Obtener handler personalizado si fue definido
+			const userHandler = extraOptions.class && extraOptions.class[oEvent];
+			const originalHandler = this.changedRow.bind(this);
+
+			if (userHandler) {
+				// Combinar ambos handlers
+				classOptions[oEvent] = function (oEvent) {
+					originalHandler(oEvent);  // tracking de cambios
+					userHandler(oEvent);     // lógica personalizada (formatter, etc.)
+				};
+				// Evitar que luego se sobrescriba
+				delete extraOptions.class[oEvent];
+			} else {
+				// Solo usar el handler de tracking si no hay otro
+				classOptions[oEvent] = originalHandler;
+			}
+
+			// Enlace al valor
 			classOptions[bindType] = "{PenalidadData>" + property + "}";
+
+			// Combinar con configuraciones adicionales del input (si existen)
 			if (extraOptions.class) {
 				Object.assign(classOptions, extraOptions.class);
 			}
+
 			var textOptions = {
 				text: "{PenalidadData>" + property + "}",
 				visible: "{= !${/editMode}}"
 			};
+
 			if (extraOptions.text) {
 				Object.assign(textOptions, extraOptions.text);
 			}
+
 			var oButtonOptions = {
 				visible: "{= !${/editMode}}",
 				icon: "sap-icon://detail-view",
 				text: "Ver detalle",
 				press: [this.onPressViewDetail, this],
 				customData: [
-					new sap.ui.core.CustomData({
-						key: "propertyName",
-						value: property
-					})
+					new sap.ui.core.CustomData({ key: "propertyName", value: property })
 				]
 			};
+
 			var flexBoxOptions = {
 				width: "100%",
 				items: [
 					bButtonViewDetail ? new sap.m.Button(oButtonOptions) : new sap.m.Text(textOptions),
-					sControlClassName === "sap.m.DateTimePicker" ? new Class(classOptions).setDisplayFormat("dd/MM/yyyy HH:mm") : new Class(
-						classOptions)
+					sControlClassName === "sap.m.DateTimePicker"
+						? new Class(classOptions).setDisplayFormat("dd/MM/yyyy HH:mm")
+						: new Class(classOptions)
 				],
 				customData: [
 					new sap.ui.core.CustomData({
@@ -211,31 +238,27 @@ sap.ui.define([
 					})
 				]
 			};
+
 			if (extraOptions.flexBox) {
 				Object.assign(flexBoxOptions, extraOptions.flexBox);
 			}
+
 			var flexBox = new sap.m.FlexBox(flexBoxOptions).addStyleClass("inner-table-flexbox");
-			flexBox.data("property", property); // attach some data to the Button
 			flexBox.data("property", property);
 			flexBox.data("table", tableName);
+
 			if (tableName !== "automatismosTable") {
 				if (extraOptions.event) {
 					flexBox.attachBrowserEvent("click", function (oEvent) {
-						//let oSelectedIcon = oEvent["view"]["Transener"].Operaciones.Penalidades.views;
-						//let observationText = oEvent.target["defaultValue"] ? oEvent.target["defaultValue"] : "";
-						let observationText = oEvent.target["value"] ? oEvent.target["value"] : "";
+						let observationText = oEvent.target["value"] || "";
 						let oPopover = new sap.m.Popover({
-							content: [
-								new sap.m.Text({
-									text: observationText,
-									width: "200px"
-								})
-							],
+							content: [new sap.m.Text({ text: observationText, width: "200px" })],
 							showHeader: false
 						});
 						oPopover.openBy(this, this.getDomRef());
 					});
 				}
+
 				flexBox.attachBrowserEvent("dblclick", function () {
 					var obj = this.getBindingContext("PenalidadData").getObject();
 					var propertyt = this.data("property") + "t";
@@ -243,16 +266,20 @@ sap.ui.define([
 					that.openCommentsDialog(obj, propertyt);
 				});
 			}
+
 			var columnOptions = {
 				width: "120px",
 				label: "{i18n>" + property + "}",
 				template: flexBox
 			};
+
 			if (extraOptions.column) {
 				Object.assign(columnOptions, extraOptions.column);
 			}
+
 			return new sap.ui.table.Column(columnOptions);
 		},
+
 
 		createTextColumn: function (property, Class, bindType, tableName, extraOptions) {
 			var textOptions = {
@@ -300,21 +327,16 @@ sap.ui.define([
 		},
 
 		floatFormat: function (value) {
-			if (value === null || value === undefined || isNaN(value)) {
-				return "";
-			}
-		
-			var oFloatNumberFormat = sap.ui.core.format.NumberFormat.getFloatInstance({
+			var oFloatNumberFormat = NumberFormat.getFloatInstance({
 				groupingEnabled: true,
 				groupingSeparator: ".",
-				decimalSeparator: ",",
+				maxFractionDigits: 2,
 				minFractionDigits: 2,
-				maxFractionDigits: 2
+				decimalSeparator: ","
 			}, sap.ui.getCore().getConfiguration().getLocale());
-		
-			return oFloatNumberFormat.format(parseFloat(value));
+			return oFloatNumberFormat.format(value);
 		},
-		
+
 		formatCurrency: function (amount, currencyKey) {
 			return FormatHelper.formatCurrency(amount, currencyKey);
 		},
@@ -446,9 +468,9 @@ sap.ui.define([
 					map[el.Nemo] = el.Perc;
 				});
 				PenalidadHelper.setPercentages(map);
-				if (++k === 3){
-					that.loadTables.bind(that)();	
-				} 
+				if (++k === 3) {
+					that.loadTables.bind(that)();
+				}
 			});
 			PenalidadTablesService.loadImporteXHs(function (res) {
 				var results = res.results;
@@ -457,9 +479,9 @@ sap.ui.define([
 					map[el.DescTipo] = el.Precioxhs;
 				});
 				PenalidadHelper.setBases(map);
-				if (++k === 3){
-					that.loadTables.bind(that)();	
-				} 
+				if (++k === 3) {
+					that.loadTables.bind(that)();
+				}
 			});
 			PenalidadTablesService.loadCoefs(function (res) {
 				var results = res.results;
@@ -468,9 +490,9 @@ sap.ui.define([
 					map[el.Clpenaliza] = el.Coeflt5hs;
 				});
 				PenalidadHelper.setCoefs(map);
-				if (++k === 3){
-					that.loadTables.bind(that)();	
-				} 
+				if (++k === 3) {
+					that.loadTables.bind(that)();
+				}
 			});
 		},
 
@@ -489,21 +511,21 @@ sap.ui.define([
 					var table = obj.table;
 					delete (obj.table);
 					switch (table) {
-					case "lineasTable":
-						NovedadService.saveLinea(obj, resolve, reject);
-						break;
-					case "transformadoresTable":
-						NovedadService.saveTransformador(obj, resolve, reject);
-						break;
-					case "equiposReactivosTable":
-						NovedadService.saveEquipoReactivo(obj, resolve, reject);
-						break;
-					case "conexionesTable":
-						NovedadService.saveConexion(obj, resolve, reject);
-						break;
-					case "automatismosTable":
-						NovedadService.saveAutomatismos(obj, resolve, reject);
-						break;
+						case "lineasTable":
+							NovedadService.saveLinea(obj, resolve, reject);
+							break;
+						case "transformadoresTable":
+							NovedadService.saveTransformador(obj, resolve, reject);
+							break;
+						case "equiposReactivosTable":
+							NovedadService.saveEquipoReactivo(obj, resolve, reject);
+							break;
+						case "conexionesTable":
+							NovedadService.saveConexion(obj, resolve, reject);
+							break;
+						case "automatismosTable":
+							NovedadService.saveAutomatismos(obj, resolve, reject);
+							break;
 					}
 				});
 			});
@@ -546,7 +568,7 @@ sap.ui.define([
 				}
 				pageModel.setProperty("/busy", false);
 			});
-			
+
 			this.loadTables();
 		},
 
@@ -556,16 +578,16 @@ sap.ui.define([
 			if (oModelIdentificationTable !== undefined) {
 				let sCurrentView = oModelIdentificationTable.getProperty("CurrentTable");
 				switch (sCurrentView) {
-				case "tblTransformadores":
-					break;
-				case "tblEquipoReactivo":
-					break;
-				case "tblConexiones":
-					break;
-				case "tblAutomatismos":
-					break;
-				default:
-					break;
+					case "tblTransformadores":
+						break;
+					case "tblEquipoReactivo":
+						break;
+					case "tblConexiones":
+						break;
+					case "tblAutomatismos":
+						break;
+					default:
+						break;
 				}
 			} else {
 				let aItems = this._oTblLineas.getBinding()["oList"];
@@ -586,16 +608,16 @@ sap.ui.define([
 
 		resetValueNewObject: function (oNewObject) {
 			Object.keys(oNewObject).forEach(key => {
-				if (typeof (oNewObject[key]) === "string"){
+				if (typeof (oNewObject[key]) === "string") {
 					oNewObject[key] = "";
 				}
-				if (typeof (oNewObject[key]) === "boolean"){
-					oNewObject[key] = false;	
+				if (typeof (oNewObject[key]) === "boolean") {
+					oNewObject[key] = false;
 				}
-				if (typeof (oNewObject[key]) === "number"){
+				if (typeof (oNewObject[key]) === "number") {
 					oNewObject[key] = 0;
 				}
-				if (typeof (oNewObject[key]) === "object"){
+				if (typeof (oNewObject[key]) === "object") {
 					oNewObject[key] = new Date();
 				}
 			});
@@ -711,8 +733,8 @@ sap.ui.define([
 				properties: properties,
 				oDataModel: oDataServices.getModel(),
 				entitySet: set,
-				serverFilters: function () {},
-				clientFilters: function () {},
+				serverFilters: function () { },
+				clientFilters: function () { },
 				fileName: "descarga.csv"
 			});
 		},
@@ -858,9 +880,9 @@ sap.ui.define([
 						var link = document.createElement("a");
 						var url = URL.createObjectURL(blob);
 						var isSafari = navigator.userAgent.indexOf("Safari") !== -1 && navigator.userAgent.indexOf("Chrome") === -1;
-						if (isSafari){ //if Safari open in new window to save file with random filename.
-							link.setAttribute("target", "_blank");	
-						} 
+						if (isSafari) { //if Safari open in new window to save file with random filename.
+							link.setAttribute("target", "_blank");
+						}
 						link.setAttribute("href", url);
 						link.setAttribute("download", options.fileName);
 						link.style = "visibility:hidden";
@@ -868,14 +890,14 @@ sap.ui.define([
 						link.click();
 						document.body.removeChild(link);
 					}
-					if (successCallback){
-						successCallback(1);	
-					} 
+					if (successCallback) {
+						successCallback(1);
+					}
 				},
 				error: function (err) {
-					if (errorCallback){
+					if (errorCallback) {
 						errorCallback(err);
-					} 
+					}
 				}
 			});
 		},
@@ -930,17 +952,17 @@ sap.ui.define([
 				var jsonModel = component.byId("App").getModel("PenalidadData");
 				var results = res.results;
 				results.forEach(function (el) {
-						el.Penalidad = PenalidadHelper.calcPenalidadLinea(el);
-						el.FechaIndis = el.FechaIndis ? new Date(el.FechaIndis.getTime() + el.FechaIndis.getTimezoneOffset() * 60 * 1000) : null;
-						el.FechaDispo = el.FechaDispo ? new Date(el.FechaDispo.getTime() + el.FechaDispo.getTimezoneOffset() * 60 * 1000) : null;
-						el.MontoPenalidad = that.floatFormat(el.MontoPenalidad);
-						el.MontoRemunPerdida = that.floatFormat(el.MontoRemunPerdida);
-						el.UXTValor = that.floatFormat(el.UXTValor);
-						el.DIMA = that.floatFormat(el.DIMA);
-						el.Tiempo = that.floatFormat(el.Tiempo);
-						el.Rest = that.floatFormat(el.Rest);
-						el.Longitud = that.floatFormat(el.Longitud);
-					el.Auth = el.Auth === "S" ? "Si" : "No" ;
+					el.Penalidad = PenalidadHelper.calcPenalidadLinea(el);
+					el.FechaIndis = el.FechaIndis ? new Date(el.FechaIndis.getTime() + el.FechaIndis.getTimezoneOffset() * 60 * 1000) : null;
+					el.FechaDispo = el.FechaDispo ? new Date(el.FechaDispo.getTime() + el.FechaDispo.getTimezoneOffset() * 60 * 1000) : null;
+					el.MontoPenalidad = that.floatFormat(el.MontoPenalidad);
+					el.MontoRemunPerdida = that.floatFormat(el.MontoRemunPerdida);
+					el.UXTValor = that.floatFormat(el.UXTValor);
+					el.DIMA = that.floatFormat(el.DIMA);
+					el.Tiempo = that.floatFormat(el.Tiempo);
+					el.Rest = that.floatFormat(el.Rest);
+					el.Longitud = that.floatFormat(el.Longitud);
+					el.Auth = el.Auth === "S" ? "Si" : "No";
 				});
 				jsonModel.setProperty("/PenalidadesLineas", results);
 				that._oTblLineas.bindRows("PenalidadData>/PenalidadesLineas");
@@ -948,17 +970,17 @@ sap.ui.define([
 				pageModel.setProperty("/busy", false);
 			});
 		},
-		
+
 		floatFormatPotencia: function (value) {
-            var oFloatNumberFormat = NumberFormat.getFloatInstance({
-                groupingEnabled: true,
-                groupingSeparator: "",
-                maxFractionDigits: 2,
-                minFractionDigits: 2,
-                decimalSeparator: ","
-            }, sap.ui.getCore().getConfiguration().getLocale());
-            return oFloatNumberFormat.format(value);
-        },
+			var oFloatNumberFormat = NumberFormat.getFloatInstance({
+				groupingEnabled: true,
+				groupingSeparator: "",
+				maxFractionDigits: 2,
+				minFractionDigits: 2,
+				decimalSeparator: ","
+			}, sap.ui.getCore().getConfiguration().getLocale());
+			return oFloatNumberFormat.format(value);
+		},
 
 		loadTransformadores: function (fechaDesde, fechaHasta) {
 			var that = this;
@@ -1007,8 +1029,8 @@ sap.ui.define([
 					//Issue 28 - cambio formato tiempo, km y rest
 					el.Tiempo = that.floatFormat(el.Tiempo);
 					el.Rest = that.floatFormat(el.Rest);
-					el.Auth = el.Auth === "S" ? "Si" : "No" ;
-					el.Ens = el.Ens === "S" ? "Si" : "No" ;
+					el.Auth = el.Auth === "S" ? "Si" : "No";
+					el.Ens = el.Ens === "S" ? "Si" : "No";
 				});
 				jsonModel.setProperty("/PenalidadesTransformadores", results);
 				that._oTblTransformadores.bindRows("PenalidadData>/PenalidadesTransformadores");
@@ -1064,7 +1086,7 @@ sap.ui.define([
 					//Issue 28 - cambio formato tiempo, km y rest
 					el.Tiempo = that.floatFormat(el.Tiempo);
 					el.Rest = that.floatFormat(el.Rest);
-					el.Auth = el.Auth === "S" ? "Si" : "No" ;
+					el.Auth = el.Auth === "S" ? "Si" : "No";
 				});
 				jsonModel.setProperty("/PenalidadesEquipos", results);
 				that._oTblEquiposReactivos.bindRows("PenalidadData>/PenalidadesEquipos");
@@ -1119,7 +1141,7 @@ sap.ui.define([
 					//Issue 28 - cambio formato tiempo, km y rest
 					el.Tiempo = that.floatFormat(el.Tiempo);
 					//el.Rest = that.floatFormat(el.Rest);
-					el.Auth = el.Auth === "S" ? "Si" : "No" ;
+					el.Auth = el.Auth === "S" ? "Si" : "No";
 				});
 				jsonModel.setProperty("/PenalidadesConexiones", results);
 				that._oTblConexiones.bindRows("PenalidadData>/PenalidadesConexiones");
@@ -1150,7 +1172,7 @@ sap.ui.define([
 					let oComponent = FioriComponentHelper.getComponent();
 					let oModel = oComponent.byId("App").getModel("PenalidadData");
 					let aResults = oResponse.results;
-					aResults.forEach( function (el){
+					aResults.forEach(function (el) {
 						el.CargoVariable = that.floatFormat(el.CargoVariable);
 						el.Total = that.floatFormat(el.Total);
 					});
@@ -1323,106 +1345,96 @@ sap.ui.define([
 		},
 		onOpenFilterDialog: function () {
 			if (!this._oFilterDialog) {
-			  this._oFilterDialog = sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.FilterDialog", this);
-			  this.getView().addDependent(this._oFilterDialog);
+				this._oFilterDialog = sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.FilterDialog", this);
+				this.getView().addDependent(this._oFilterDialog);
 			}
-		  
+
 			// Crear modelo si no existe
 			if (!this.getView().getModel("filterModel")) {
-			  var oFilterData = {};
-			  this.getView().setModel(new sap.ui.model.json.JSONModel(oFilterData), "filterModel");
+				var oFilterData = {};
+				this.getView().setModel(new sap.ui.model.json.JSONModel(oFilterData), "filterModel");
 			}
-		  
+
 			this._oFilterDialog.open();
-		  },
-		  
-		  onFilterDialogCancel: function () {
+		},
+
+		onFilterDialogCancel: function () {
 			this._oFilterDialog.close();
-		  },
-		  
-		  onApplyFilters: function () {
+		},
+
+		onApplyFilters: function () {
 			const oFilterModel = this.getView().getModel("filterModel");
 			const oData = oFilterModel.getData();
-		  
+
 			const mCampos = {
-				
-			  Stand:"Stand", 
-			  IdNovedad: "IdNovedad",
-			  IdCamessa: "Id_Cammesa",
-			  Tplnr: "Tplnr",
-			  Longitud: "Longitud",
-			  Clpenaliza: "Clpenaliza",
-			  Tiempo: "Tiempo",
-			  Tysal: "Tysal",
-			  Auth: "Auth",
-			  MontoPenalidad: "MontoPenalidad",
-			  ManualPena: "ManualPena",
-			  MontoRemunPerdida: "MontoRemunPerdida",
-			  ManualPerd: "ManualPerd",
-			  Observ: "Observ",
-			  UXT: "UXT",
-			  Terceros: "Terceros",
-			  Nemo: "Nemo",
-			  Region: "Region",
-			  Incendio: "Incendio",
-			  DescTf: "DescTf",
-			  Forzada: "Forzada",
-			  Tension: "Tension",
-			  Rest: "Rest",
-			  Rd: "Rd",
-			  UXTValor: "UXTValor",
-			  DIMA: "DIMA",
-			  Calculo_Supervision: "Calculo_Supervision"
+				Stand: "Stand",
+				IdNovedad: "IdNovedad",
+				IdCamessa: "Id_Cammesa",
+				Tplnr: "Tplnr",
+				Longitud: "Longitud",
+				Clpenaliza: "Clpenaliza",
+				Tiempo: "Tiempo",
+				Tysal: "Tysal",
+				Auth: "Auth",
+				MontoPenalidad: "MontoPenalidad",
+				ManualPena: "ManualPena",
+				MontoRemunPerdida: "MontoRemunPerdida",
+				ManualPerd: "ManualPerd",
+				Observ: "Observ",
+				UXT: "UXT",
+				Terceros: "Terceros",
+				Nemo: "Nemo",                  // <-- MultiComboBox
+				Region: "Region",
+				Incendio: "Incendio",
+				DescTf: "DescTf",
+				Forzada: "Forzada",
+				Tension: "Tension",
+				Rest: "Rest",
+				Rd: "Rd",
+				UXTValor: "UXTValor",
+				DIMA: "DIMA",
+				Calculo_Supervision: "Calculo_Supervision"
 			};
-		  
+
 			const aFilters = [];
-		  
+
 			Object.keys(mCampos).forEach(key => {
-			  let value = oData[key];
-		  
-			  // Convertir "true"/"false" a boolean para los campos booleanos
-			  if (["ManualPena", "ManualPerd","UXT","Incendio","DescTf","Forzada"].includes(key)) {
-				if (value === "true") value = true;
-				else if (value === "false") value = false;
-				else value = ""; // Si está vacío, no aplicar filtro
-			  }
-		  
-			  if (value !== null && value !== undefined && value !== "") {
-				aFilters.push(new sap.ui.model.Filter(mCampos[key], sap.ui.model.FilterOperator.EQ, value));
-			  }
-			  
-			  
+				let value = oData[key];
+
+				// Normalización booleana para campos booleanos (cuando vienen como string)
+				if (["ManualPena", "ManualPerd", "UXT", "Incendio", "DescTf", "Forzada"].includes(key)) {
+					if (value === "true") value = true;
+					else if (value === "false") value = false;
+					else if (value === "" || value === null || value === undefined) value = undefined; // sin filtro
+				}
+
+				// Si es array (MultiComboBox como Nemo)
+				if (Array.isArray(value)) {
+					const aVals = value.filter(v => v !== "" && v !== null && v !== undefined);
+					if (aVals.length > 0) {
+						// Grupo OR para el mismo campo
+						const orGroup = new sap.ui.model.Filter({
+							filters: aVals.map(v => new sap.ui.model.Filter(mCampos[key], sap.ui.model.FilterOperator.EQ, v)),
+							and: false
+						});
+						aFilters.push(orGroup);
+					}
+					return; // seguimos con el siguiente campo
+				}
+
+				// Valores simples (string, number, boolean)
+				if (value !== null && value !== undefined && value !== "") {
+					let sOperator = sap.ui.model.FilterOperator.EQ;
+
+					// Si es Observ → usar Contains
+					if (key === "Observ") {
+						sOperator = sap.ui.model.FilterOperator.Contains;
+					}
+
+					aFilters.push(new sap.ui.model.Filter(mCampos[key], sOperator, value));
+				}
 			});
-		  
-			const aTables = [
-			  { fragmentId: "TblLineas", tableId: "lineasTable" },
-			  { fragmentId: "TblTransformadores", tableId: "transformadoresTable" },
-			  { fragmentId: "TblEquiposReactivos", tableId: "equiposReactivosTable" },
-			  { fragmentId: "TblConexiones", tableId: "conexionesTable" },
-			  { fragmentId: "TblAutomatismos", tableId: "automatismosTable" }
-			];
-		  
-			aTables.forEach(table => {
-			  const oTable = sap.ui.core.Fragment.byId(table.fragmentId, table.tableId);
-			  const oBinding = oTable.getBinding("rows");
-			  if (oBinding) {
-				oBinding.filter(aFilters.length > 0 ? new sap.ui.model.Filter(aFilters, true) : []);
-			  }
-			});
-		  
-			oFilterModel.refresh(true);
-			this._oFilterDialog.close();
-		  }
-		  
-		  ,
-		  
-		  onFilterDialogClose: function () {
-			// Opcional: limpiar inputs o lo que necesites
-		  },
-		  onClearFilters: function () {
-			const oFilterModel = this.getView().getModel("filterModel");
-			oFilterModel.setData({}); 
-		
+			
 			const aTables = [
 				{ fragmentId: "TblLineas", tableId: "lineasTable" },
 				{ fragmentId: "TblTransformadores", tableId: "transformadoresTable" },
@@ -1430,29 +1442,59 @@ sap.ui.define([
 				{ fragmentId: "TblConexiones", tableId: "conexionesTable" },
 				{ fragmentId: "TblAutomatismos", tableId: "automatismosTable" }
 			];
-		
+
+			// AND global entre los diferentes campos
+			const oCombined = aFilters.length > 0 ? new sap.ui.model.Filter(aFilters, true) : [];
+
+			aTables.forEach(table => {
+				const oTable = sap.ui.core.Fragment.byId(table.fragmentId, table.tableId);
+				const oBinding = oTable && oTable.getBinding("rows");
+				if (oBinding) {
+					oBinding.filter(oCombined);
+				}
+			});
+
+			oFilterModel.refresh(true);
+			this._oFilterDialog.close();
+		},
+
+
+		onFilterDialogClose: function () {
+			// Opcional: limpiar inputs o lo que necesites
+		},
+		onClearFilters: function () {
+			const oFilterModel = this.getView().getModel("filterModel");
+			oFilterModel.setData({});
+
+			const aTables = [
+				{ fragmentId: "TblLineas", tableId: "lineasTable" },
+				{ fragmentId: "TblTransformadores", tableId: "transformadoresTable" },
+				{ fragmentId: "TblEquiposReactivos", tableId: "equiposReactivosTable" },
+				{ fragmentId: "TblConexiones", tableId: "conexionesTable" },
+				{ fragmentId: "TblAutomatismos", tableId: "automatismosTable" }
+			];
+
 			aTables.forEach(table => {
 				const oTable = sap.ui.core.Fragment.byId(table.fragmentId, table.tableId);
 				const oBinding = oTable?.getBinding("rows");
 				if (oBinding) {
-					oBinding.filter([]); 
+					oBinding.filter([]);
 				}
 			});
 		}
 		,
 		hasActiveFilters: function (oFilterData) {
-            if (!oFilterData) 
-				{
-					return false;
-				}
+			if (!oFilterData) {
+				return false;
+			}
 
-            return Object.values(oFilterData).some(function (v) {
-                return v !== null && v !== undefined && v !== "";
-            });
-        },
+			return Object.values(oFilterData).some(function (v) {
+				return v !== null && v !== undefined && v !== "";
+			});
+		},
 		applyFiltersToTables: function (aTableRefs, aFilters) {
 			const oFilter = aFilters.length > 0 ? new sap.ui.model.Filter(aFilters, true) : [];
-		
+
 			aTableRefs.forEach(({ fragmentId, tableId }) => {
 				const oTable = sap.ui.core.Fragment.byId(fragmentId, tableId);
 				if (oTable) {
@@ -1462,8 +1504,45 @@ sap.ui.define([
 					}
 				}
 			});
+		}, loadNemos: function () {
+			let aFilters = [];
+
+			aFilters.push(new Filter("Empresa", sap.ui.model.FilterOperator.EQ, this.society));
+			oDataServices.getModel().read("/NemoSet", {
+				filters: aFilters,
+				success: function (data) {
+					ModelHelper.getModel(this.getOwnerComponent(), 'NemoSet').setData(data.results)
+				}.bind(this),
+				error: function (err) {
+					MessageToast.show("Error:" + err);
+				}.bind(this)
+			});
+		},
+		formatInputAsFloatEU: function (oEvent) {
+			const oInput = oEvent.getSource();
+			let sValue = oInput.getValue();
+
+			// Quitar puntos (agrupadores de miles) y reemplazar coma por punto (para parsear)
+			let sClean = sValue.replace(/\./g, "").replace(",", ".");
+			let fValue = parseFloat(sClean);
+
+			if (isNaN(fValue)) return;
+
+			// Formatear con estilo europeo
+			const oFloatFormatter = sap.ui.core.format.NumberFormat.getFloatInstance({
+				groupingEnabled: true,
+				groupingSeparator: ".",
+				decimalSeparator: ",",
+				minFractionDigits: 2,
+				maxFractionDigits: 2
+			});
+
+			const sFormatted = oFloatFormatter.format(fValue);
+
+			oInput.setValue(sFormatted);
 		}
-		  
+
+
 
 	});
 });

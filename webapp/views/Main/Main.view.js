@@ -1,15 +1,16 @@
 sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
 
-	getControllerName: function () {
-		return "Transener.Operaciones.Penalidades.views.Main.Main";
-	},
+    getControllerName: function () {
+        return "Transener.Operaciones.Penalidades.views.Main.Main";
+    },
 
-	createContent: function (oController) {
-		return new sap.m.Page({
-			showHeader: false,
-			backgroundDesign: sap.m.PageBackgroundDesign.Solid,
+    createContent: function (oController) {
+        return new sap.m.Page({
+            showHeader: false,
+            backgroundDesign: sap.m.PageBackgroundDesign.Solid,
             busy: "{/busy}",
-			content: [
+             floatingFooter: true,  
+            content: [
                 // Search form
                 new sap.ui.layout.VerticalLayout({
                     width: "100%",
@@ -54,7 +55,7 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
                                         })
                                     ]
                                 }),
-                                 new sap.m.VBox({
+                                new sap.m.VBox({
                                     items: [
                                         new sap.m.Label({
                                             text: ""
@@ -66,7 +67,7 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
                                             iconFirst: true,
                                             type: "Emphasized",
                                             press: [oController.onOpenFilterDialog, oController]
-                                        }),new sap.m.Button({
+                                        }), new sap.m.Button({
                                             text: "{i18n>ClearFilter}",
                                             tooltip: "{i18n>ClearFilter}",
                                             icon: "sap-icon://decline",
@@ -113,7 +114,7 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
                             type: "Reject",
                             press: [oController.onCancelTable, oController]
                         }),
-                    
+
                         new sap.m.ToolbarSpacer({}),
                         new sap.m.Button({
                             icon: "sap-icon://download",
@@ -133,7 +134,7 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
                             icon: "sap-icon://download",
                             iconFirst: true,
                             text: "Asientos Definitivos .",
-                            visible:true,
+                            visible: true,
                             press: [oController.asientosDefinitivos, oController]
                         }),
                         new sap.m.Button({
@@ -145,7 +146,7 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
                         new sap.m.Button({
                             icon: "sap-icon://download",
                             iconFirst: true,
-                            visible:true,
+                            visible: true,
                             text: "Confirmar GDM Cammesa",
                             press: [oController.confirmarDefinitivo, oController]
                         })
@@ -155,7 +156,7 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
                 new sap.m.IconTabBar({
                     stretchContentHeight: true,
                     expandable: false,
-                    select:[oController.onSelectedBarTabIcon, oController],
+                    select: [oController.onSelectedBarTabIcon, oController],
                     items: [
                         new sap.m.IconTabFilter({
                             text: "Línea",
@@ -204,7 +205,15 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
                         })
                     ]
                 })
-			]
-		});
-	}
+            ],
+                   footer: new sap.m.OverflowToolbar({
+  // opcional: que “flote” sobre el contenido
+  design: sap.m.ToolbarDesign.Transparent,
+  content: [
+    new sap.m.ToolbarSpacer(),
+    new sap.m.Text({ text: "V{appCurrentInfo>/version}" })
+  ]
+})
+        });
+    }
 });

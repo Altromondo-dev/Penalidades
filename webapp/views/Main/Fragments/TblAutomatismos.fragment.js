@@ -2,7 +2,7 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblAut
     createContent: function (oController) {
         return new sap.ui.table.Table({
             visibleRowCount: 10,
-            visibleRowCountMode: sap.ui.table.VisibleRowCountMode.Fixed,
+            visibleRowCountMode: sap.ui.table.VisibleRowCountMode.Interactive,
             id: this.createId("automatismosTable"),
             busy: "{/busy}",
             busyIndicatorDelay: 0,
@@ -10,7 +10,11 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblAut
             alternateRowColors: true,
             columns: [
                 oController.createTextColumn("Empresa", sap.m.Input, "value", "automatismosTable", {}),
-                oController.createTextColumn("CodAuto", sap.m.Input, "value", "automatismosTable", {}),
+                oController.createTextColumn("Nombre", sap.m.Input, "value", "automatismosTable", {
+                    input: {
+                        width: "100%"
+                    }
+                }),
                 oController.createTextColumn("AnioDeUso", sap.m.Input, "value", "automatismosTable", {
                     text: {
                         text: {

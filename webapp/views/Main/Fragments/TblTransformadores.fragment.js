@@ -1,8 +1,9 @@
 sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblTransformadores", {
 	createContent: function (oController) {
-		return new sap.ui.table.Table({
-			visibleRowCount: 20,
-			visibleRowCountMode: sap.ui.table.VisibleRowCountMode.Fixed,
+
+		var oTable = new sap.ui.table.Table({
+			visibleRowCount: 10,
+			visibleRowCountMode: sap.ui.table.VisibleRowCountMode.Interactive,
 			id: this.createId("transformadoresTable"),
 			busy: "{/busy}",
 			busyIndicatorDelay: 0,
@@ -10,33 +11,23 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblTra
 			alternateRowColors: true,
 			columns: [
 				oController.createColumn("IdNovedad", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					column: {
-						label: "Id"
-					}
+					input: { width: "100%" },
+					column: { label: "Id" }
 				}),
 				oController.createTextColumn("Id_Cammesa", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					column: {
-						label: "Id Camessa"
-					}
+					input: { width: "100%" },
+					column: { label: "Id Camessa" }
+				}),
+				oController.createColumn("Tplnr", sap.m.Input, "value", "transformadoresTable", {
+					input: { width: "100%" },
+					column: { label: "{i18n>Equipo}",width:"200px" }
 				}),
 				oController.createColumn("Stand", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					column: {
-						label: "{i18n>Estacion}"
-					}
+					input: { width: "100%" },
+					column: { label: "{i18n>Estacion}", width:"160px"}
 				}),
 				oController.createColumn("Potencia", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					}
+					class: { width: "100%", change: oController.formatInputAsFloatEU.bind(oController) }
 				}),
 				oController.createColumn("FechaIndis", sap.m.DateTimePicker, "dateValue", "transformadoresTable", {
 					input: {
@@ -46,15 +37,9 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblTra
 						timeFormat: "HH:mm"
 					},
 					text: {
-						text: {
-							path: "PenalidadData>FechaIndis",
-							formatter: oController.formateDateText
-						}
+						text: { path: "PenalidadData>FechaIndis", formatter: oController.formateDateText }
 					},
-					column: {
-						label: "{i18n>FS}",
-						width: "155px"
-					}
+					column: { label: "{i18n>FS}", width: "155px" }
 				}),
 				oController.createColumn("FechaDispo", sap.m.DateTimePicker, "dateValue", "transformadoresTable", {
 					input: {
@@ -64,205 +49,108 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblTra
 						timeFormat: "HH:mm"
 					},
 					text: {
-						text: {
-							path: "PenalidadData>FechaDispo",
-							formatter: oController.formateDateText
-						}
+						text: { path: "PenalidadData>FechaDispo", formatter: oController.formateDateText }
 					},
-					column: {
-						label: "{i18n>ES}",
-						width: "155px"
-					}
+					column: { label: "{i18n>ES}", width: "155px" }
 				}),
 				oController.createTextColumn("Tiempo", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					}
+					input: { width: "100%" }
 				}),
 				oController.createColumn("Tysal", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					column: {
-						label: "{i18n>TipoSal}"
-					}
+					input: { width: "100%" },
+					column: { label: "{i18n>TipoSal}" }
 				}),
 				oController.createColumn("Ens", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					}
+					input: { width: "100%" }
 				}),
 				oController.createColumn("Auth", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					column: {
-						label: "{i18n>Autorizacion}"
-					}
+					input: { width: "100%" },
+					column: { label: "{i18n>Autorizacion}" }
 				}),
 				oController.createColumn("MontoPenalidad", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					text: {
-						text: {
-							path: "PenalidadData>MontoPenalidad"
-						}
-					}
+					class: { width: "100%", change: oController.formatInputAsFloatEU.bind(oController) },
+					text: { text: { path: "PenalidadData>MontoPenalidad" } }
 				}),
 				oController.createColumn("ManualPena", sap.m.CheckBox, "selected", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					text: {
-						text: "{= ${PenalidadData>ManualPena} ? 'Si' : 'No'}"
-					}
+					input: { width: "100%" },
+					text: { text: "{= ${PenalidadData>ManualPena} ? 'Si' : 'No'}" }
 				}),
 				oController.createColumn("MontoRemunPerdida", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					text: {
-						text: {
-							path: "PenalidadData>MontoRemunPerdida"
-						}
-					}
+					class: { width: "100%", change: oController.formatInputAsFloatEU.bind(oController) },
+					text: { text: { path: "PenalidadData>MontoRemunPerdida" } }
 				}),
 				oController.createColumn("ManualPerd", sap.m.CheckBox, "selected", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					text: {
-						text: "{= ${PenalidadData>ManualPerd} ? 'Si' : 'No'}"
-					}
+					input: { width: "100%" },
+					text: { text: "{= ${PenalidadData>ManualPerd} ? 'Si' : 'No'}" }
 				}),
 				oController.createColumn("UXT", sap.m.CheckBox, "selected", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					text: {
-						text: "{= ${PenalidadData>UXT} ? 'Si' : 'No'}"
-					},
-					column: {
-						label: "No UXT"
-					}
+					input: { width: "100%" },
+					text: { text: "{= ${PenalidadData>UXT} ? 'Si' : 'No'}" },
+					column: { label: "No UXT" }
 				}),
-				oController.createColumn("Observ", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
+				oController.createColumn("Observ", sap.m.Text, "text", "conexionesTable", {
 					column: {
 						label: "{i18n>Observaciones}",
-						width: "160px"
+						width: "260px"
 					},
-					event: {
-						onclick: "onClick"
+					text: {
+						text: "{PenalidadData>Observ}",
+						wrapping: false,
+						tooltip: "{PenalidadData>Observ}" 
 					}
-				}, true),
+				}),
+				
 				oController.createColumn("Terceros", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					}
+					input: { width: "100%" }
 				}),
 				oController.createColumn("Nemo", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					}
+					input: { width: "100%" }
 				}),
 				oController.createColumn("Region", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					}
+					input: { width: "100%" }
 				}),
 				oController.createColumn("DescTf", sap.m.CheckBox, "selected", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					text: {
-						text: "{= ${PenalidadData>DescTf} ? 'Si' : 'No'}"
-					},
-					column: {
-						label: "{i18n>DescuentaTF}"
-					}
+					input: { width: "100%" },
+					text: { text: "{= ${PenalidadData>DescTf} ? 'Si' : 'No'}" },
+					column: { label: "{i18n>DescuentaTF}" }
 				}),
 				oController.createTextColumn("Forzada", sap.m.CheckBox, "selected", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					text: {
-						text: "{= ${PenalidadData>Forzada} ? 'Si' : 'No'}"
-					},
-					column: {
-						label: "Fuerza Mayor"
-					}
+					input: { width: "100%" },
+					text: { text: "{= ${PenalidadData>Forzada} ? 'Si' : 'No'}" },
+					column: { label: "Fuerza Mayor" }
 				}),
 				oController.createColumn("UXTValor", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					text: {
-						text: {
-							path: "PenalidadData>UXTValor"
-						}
-					},
-					column: {
-						label: "UXT Valor"
-					}
-				}),
-				oController.createColumn("Tplnr", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					column: {
-						label: "{i18n>Equipo}"
-					}
+					input: { width: "100%" },
+					text: { text: { path: "PenalidadData>UXTValor" } },
+					column: { label: "UXT Valor" }
 				}),
 				oController.createColumn("Tension", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					}
+					input: { width: "100%" }
 				}),
 				oController.createColumn("Rest", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					}
+					class: { width: "100%", change: oController.formatInputAsFloatEU.bind(oController) }
 				}),
 				oController.createColumn("DIMA", sap.m.Input, "value", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					text: {
-						text: {
-							path: "PenalidadData>DIMA"
-						}
-					},
-					column: {
-						label: "Incremento DIMA"
-					}
+					class: { width: "100%", change: oController.formatInputAsFloatEU.bind(oController) },
+					text: { text: { path: "PenalidadData>DIMA" } },
+					column: { label: "Incremento DIMA" }
 				}),
 				oController.createColumn("Incendio", sap.m.CheckBox, "selected", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					text: {
-						text: "{= ${PenalidadData>Incendio} ? 'Si' : 'No'}"
-					},
-					column: {
-						label: "Incendio"
-					}
+					input: { width: "100%" },
+					text: { text: "{= ${PenalidadData>Incendio} ? 'Si' : 'No'}" },
+					column: { label: "Incendio" }
 				}),
 				oController.createColumn("Calculo_Supervision", sap.m.CheckBox, "selected", "transformadoresTable", {
-					input: {
-						width: "100%"
-					},
-					text: {
-						text: "{= ${PenalidadData>Calculo_Supervision} ? 'Si' : 'No'}"
-					},
-					column: {
-						label: "Calculo de Supervision TTII"
-					}
+					input: { width: "100%" },
+					text: { text: "{= ${PenalidadData>Calculo_Supervision} ? 'Si' : 'No'}" },
+					column: { label: "Calculo de Supervision TTII" }
 				})
 			]
 		});
+
+		// clase para fijar la barra horizontal
+		oTable.addStyleClass("fixedHScroll");
+
+		return oTable;
 	}
 });

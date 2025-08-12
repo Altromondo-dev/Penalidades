@@ -1,8 +1,8 @@
 sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblConexiones", {
 	createContent: function (oController) {
 		return new sap.ui.table.Table({
-			visibleRowCount: 20,
-			visibleRowCountMode: sap.ui.table.VisibleRowCountMode.Fixed,
+			visibleRowCount: 10,
+			visibleRowCountMode: sap.ui.table.VisibleRowCountMode.Interactive,
 			id: this.createId("conexionesTable"),
 			busy: "{/busy}",
 			busyIndicatorDelay: 0,
@@ -30,7 +30,8 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblCon
 						width: "100%"
 					},
 					column: {
-						label: "{i18n>Equipo}"
+						label: "{i18n>Equipo}",
+						width:"190px"
 					}
 				}),
 				oController.createColumn("FechaIndis", sap.m.DateTimePicker, "dateValue", "conexionesTable", {
@@ -138,18 +139,17 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblCon
 					}
 				}),
 
-				oController.createColumn("Observ", sap.m.Input, "value", "conexionesTable", {
-					input: {
-						width: "100%"
-					},
+				oController.createColumn("Observ", sap.m.Text, "text", "conexionesTable", {
 					column: {
 						label: "{i18n>Observaciones}",
-						width: "160px"
+						width: "260px"
 					},
-					event: {
-						onclick: "onClick"
+					text: {
+						text: "{PenalidadData>Observ}",
+						wrapping: false,
+						tooltip: "{PenalidadData>Observ}" 
 					}
-				}, true),
+				}),
 				oController.createColumn("Terceros", sap.m.Input, "value", "conexionesTable", {
 					input: {
 						width: "100%"
@@ -203,7 +203,8 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblCon
 						width: "100%"
 					},
 					column: {
-						label: "{i18n>Estacion}"
+						label: "{i18n>Estacion}",
+						width:"190px"
 					}
 				}),
 
