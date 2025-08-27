@@ -1182,12 +1182,12 @@ sap.ui.define([
 				// 	value1: oStartDate.getFullYear().toString()
 				// }));
 				aFilters.push(new sap.ui.model.Filter({
-					path: "Mesdeuso",
+					path: "MesDeUso",
 					operator: sap.ui.model.FilterOperator.EQ,
 					value1: oStartDate.getMonth() < 9 ? "0" + (oStartDate.getMonth() + 1) : (oStartDate.getMonth() + 1).toString()
 				}));
 				aFilters.push(new sap.ui.model.Filter({
-					path: "Aniodeuso",
+					path: "AnioDeUso",
 					operator: sap.ui.model.FilterOperator.EQ,
 					value1: oStartDate.getFullYear().toString()
 				}));
