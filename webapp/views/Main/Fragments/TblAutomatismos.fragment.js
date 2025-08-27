@@ -10,8 +10,11 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblAut
             alternateRowColors: true,
             columns: [
                 oController.createTextColumn("Empresa", sap.m.Input, "value", "automatismosTable", {}),
-                oController.createTextColumn("Nombre", sap.m.Input, "value", "automatismosTable", {
-                    input: {
+                oController.createTextColumn("CodAuto", sap.m.Input, "value", "automatismosTable", {
+                    input: {value: {
+                            parts: ["PenalidadData>CodAuto"],
+                            formatter: oController.formatAutoName
+                        },
                         width: "100%"
                     }
                 }),

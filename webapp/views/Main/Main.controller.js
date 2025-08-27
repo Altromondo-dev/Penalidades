@@ -77,32 +77,32 @@ sap.ui.define([
 
 
 		},
-	     getBaseURL: function () {
-                const oComponent = this.getOwnerComponent();
+		getBaseURL: function () {
+			const oComponent = this.getOwnerComponent();
 
-                const appId = oComponent.getManifestEntry("/sap.app/id");
-                const appPath = appId.replaceAll(".", "/");
-                const appModulePath = jQuery.sap.getModulePath(appPath);
+			const appId = oComponent.getManifestEntry("/sap.app/id");
+			const appPath = appId.replaceAll(".", "/");
+			const appModulePath = jQuery.sap.getModulePath(appPath);
 
-                let jsonModel = sap.ui.getCore().getModel("appCurrentInfo");
+			let jsonModel = sap.ui.getCore().getModel("appCurrentInfo");
 
-                if (!jsonModel) {
-                    jsonModel = new sap.ui.model.json.JSONModel();
-                    jsonModel.setSizeLimit(9999);
+			if (!jsonModel) {
+				jsonModel = new sap.ui.model.json.JSONModel();
+				jsonModel.setSizeLimit(9999);
 
-                    const sVersion = oComponent.getManifestEntry("/sap.app/applicationVersion/version");
+				const sVersion = oComponent.getManifestEntry("/sap.app/applicationVersion/version");
 
-                    jsonModel.setData({
-                        appUrl: appModulePath,
-                        version: sVersion
-                    });
+				jsonModel.setData({
+					appUrl: appModulePath,
+					version: sVersion
+				});
 
-                    sap.ui.getCore().setModel(jsonModel, "appCurrentInfo");
-                    this.getView().setModel(jsonModel, "appCurrentInfo")
-                }
+				sap.ui.getCore().setModel(jsonModel, "appCurrentInfo");
+				this.getView().setModel(jsonModel, "appCurrentInfo")
+			}
 
-                return appModulePath;
-            },
+			return appModulePath;
+		},
 
 		//FIN migracion CF
 
@@ -365,7 +365,20 @@ sap.ui.define([
 		formatAnioMes: function (sMesDeUso, sAnioDeUso) {
 			return sMesDeUso + "/" + sAnioDeUso;
 		},
+		formatAutoName: function (CodAuto) {
+			const autos = [
+				{ id: "1", name: "DAG NEA - 237KE" },
+				{ id: "2", name: "DAG COMAHUE - 137KE" },
+				{ id: "3", name: "DAT-EZ-RD EII - 253KE" },
+				{ id: "4", name: "DAG NOA" },
+				{ id: "5", name: "DAG GRAN MENDOZA" },
+				{ id: "6", name: "SMO - 217KE" },
+				{ id: "7", name: "SSAA CERRITO DE LA COSTA" }
+			];
 
+			const match = autos.find(a => a.id === String(CodAuto));
+			return match ? match.name : CodAuto; // fallback devuelve el mismo id si no existe
+		},
 		loadSociety: function () {
 			var that = this;
 			OperacionesServices.getModel().read("/EmpresaUsuarioSet", {
@@ -1168,7 +1181,7 @@ sap.ui.define([
 				// 	operator: sap.ui.model.FilterOperator.EQ,
 				// 	value1: oStartDate.getFullYear().toString()
 				// }));
-					aFilters.push(new sap.ui.model.Filter({
+				aFilters.push(new sap.ui.model.Filter({
 					path: "MesDeUso",
 					operator: sap.ui.model.FilterOperator.EQ,
 					value1: oStartDate.getMonth() < 9 ? "0" + (oStartDate.getMonth() + 1) : (oStartDate.getMonth() + 1).toString()
@@ -1444,7 +1457,7 @@ sap.ui.define([
 					aFilters.push(new sap.ui.model.Filter(mCampos[key], sOperator, value));
 				}
 			});
-			
+
 			const aTables = [
 				{ fragmentId: "TblLineas", tableId: "lineasTable" },
 				{ fragmentId: "TblTransformadores", tableId: "transformadoresTable" },
