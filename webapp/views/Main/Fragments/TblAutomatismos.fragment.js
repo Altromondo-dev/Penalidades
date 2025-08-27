@@ -18,7 +18,7 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblAut
                 oController.createTextColumn("AnioDeUso", sap.m.Input, "value", "automatismosTable", {
                     text: {
                         text: {
-                            parts: ["PenalidadData>Mesdeuso", "PenalidadData>Aniodeuso"],
+                            parts: ["PenalidadData>MesDeuso", "PenalidadData>AnioDeUso"],
                             formatter: oController.formatAnioMes
                         }
                     },
