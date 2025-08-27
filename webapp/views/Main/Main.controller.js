@@ -365,20 +365,20 @@ sap.ui.define([
 		formatAnioMes: function (sMesDeUso, sAnioDeUso) {
 			return sMesDeUso + "/" + sAnioDeUso;
 		},
-		formatAutoName: function (CodAuto) {
-			const autos = [
-				{ id: "1", name: "DAG NEA - 237KE" },
-				{ id: "2", name: "DAG COMAHUE - 137KE" },
-				{ id: "3", name: "DAT-EZ-RD EII - 253KE" },
-				{ id: "4", name: "DAG NOA" },
-				{ id: "5", name: "DAG GRAN MENDOZA" },
-				{ id: "6", name: "SMO - 217KE" },
-				{ id: "7", name: "SSAA CERRITO DE LA COSTA" }
-			];
+	formatAutoName: function (CodAuto) {
+    const autos = {
+        "1": "DAG NEA - 237KE",
+        "2": "DAG COMAHUE - 137KE",
+        "3": "DAT-EZ-RD EII - 253KE",
+        "4": "DAG NOA",
+        "5": "DAG GRAN MENDOZA",
+        "6": "SMO - 217KE",
+        "7": "SSAA CERRITO DE LA COSTA"
+    };
 
-			const match = autos.find(a => a.id === String(CodAuto));
-			return match ? match.name : CodAuto; // fallback devuelve el mismo id si no existe
-		},
+    return autos[String(CodAuto)] || CodAuto || "";
+},
+
 		loadSociety: function () {
 			var that = this;
 			OperacionesServices.getModel().read("/EmpresaUsuarioSet", {
@@ -1182,12 +1182,12 @@ sap.ui.define([
 				// 	value1: oStartDate.getFullYear().toString()
 				// }));
 				aFilters.push(new sap.ui.model.Filter({
-					path: "MesDeUso",
+					path: "Mesdeuso",
 					operator: sap.ui.model.FilterOperator.EQ,
 					value1: oStartDate.getMonth() < 9 ? "0" + (oStartDate.getMonth() + 1) : (oStartDate.getMonth() + 1).toString()
 				}));
 				aFilters.push(new sap.ui.model.Filter({
-					path: "AnioDeUso",
+					path: "Aniodeuso",
 					operator: sap.ui.model.FilterOperator.EQ,
 					value1: oStartDate.getFullYear().toString()
 				}));

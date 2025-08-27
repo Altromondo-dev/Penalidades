@@ -11,7 +11,8 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblAut
             columns: [
                 oController.createTextColumn("Empresa", sap.m.Input, "value", "automatismosTable", {}),
                 oController.createTextColumn("CodAuto", sap.m.Input, "value", "automatismosTable", {
-                    input: {value: {
+                    text: {
+                        text: {
                             parts: ["PenalidadData>CodAuto"],
                             formatter: oController.formatAutoName
                         },
