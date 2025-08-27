@@ -168,8 +168,10 @@ sap.ui.define([
             delete data.CargoVariablex;
             delete data.Formulax;
             delete data.Totalx;
-			data.CargoVariable = data.CargoVariable.replaceAll(".", "");
-            data.CargoVariable = data.CargoVariable.replace(",", ".");
+			delete data.CargoVariable;
+			//GQ 26.08
+			// data.CargoVariable = data.CargoVariable.replaceAll(".", "");
+            // data.CargoVariable = data.CargoVariable.replace(",", ".");
             //data.CargoVariable = isNaN(parseFloat(data.CargoVariable)) ? "0.00" : data.CargoVariable;
             data.Total = data.Total.replaceAll(".", "");
             data.Total = data.Total.replace(",", ".");

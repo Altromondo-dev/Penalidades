@@ -1158,13 +1158,23 @@ sap.ui.define([
 				value1: this.society
 			})];
 			if (oStartDate) {
-				aFilters.push(new sap.ui.model.Filter({
-					path: "MesDeUso",
+				// aFilters.push(new sap.ui.model.Filter({
+				// 	path: "MesDeUso",
+				// 	operator: sap.ui.model.FilterOperator.EQ,
+				// 	value1: oStartDate.getMonth() < 9 ? "0" + (oStartDate.getMonth() + 1) : (oStartDate.getMonth() + 1).toString()
+				// }));
+				// aFilters.push(new sap.ui.model.Filter({
+				// 	path: "AnioDeUso",
+				// 	operator: sap.ui.model.FilterOperator.EQ,
+				// 	value1: oStartDate.getFullYear().toString()
+				// }));
+					aFilters.push(new sap.ui.model.Filter({
+					path: "Mesdeuso",
 					operator: sap.ui.model.FilterOperator.EQ,
 					value1: oStartDate.getMonth() < 9 ? "0" + (oStartDate.getMonth() + 1) : (oStartDate.getMonth() + 1).toString()
 				}));
 				aFilters.push(new sap.ui.model.Filter({
-					path: "AnioDeUso",
+					path: "Aniodeuso",
 					operator: sap.ui.model.FilterOperator.EQ,
 					value1: oStartDate.getFullYear().toString()
 				}));
