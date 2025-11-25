@@ -41,9 +41,9 @@ sap.ui.define([
 				filters: filters
 			});
 		},
-		
+
 		loadNovedadesConexiones: function (filters, onSuccessCallback, onErrorCallback) {
-			if(!filters) {
+			if (!filters) {
 				filters = [];
 			}
 			var odataModel = oDataServices.getModel();
@@ -53,9 +53,9 @@ sap.ui.define([
 				filters: filters
 			});
 		},
-		
+
 		loadNovedadesReactivos: function (filters, onSuccessCallback, onErrorCallback) {
-			if(!filters) {
+			if (!filters) {
 				filters = [];
 			}
 			var odataModel = oDataServices.getModel();
@@ -65,9 +65,9 @@ sap.ui.define([
 				filters: filters
 			});
 		},
-		
+
 		loadNovedadesTransformadores: function (filters, onSuccessCallback, onErrorCallback) {
-			if(!filters) {
+			if (!filters) {
 				filters = [];
 			}
 			var odataModel = oDataServices.getModel();
@@ -78,24 +78,24 @@ sap.ui.define([
 			});
 		},
 
-        loadNovedadesAutomatismos: function (aFilters) {
-		    return new Promise((resolve, reject) => {
-                if(!aFilters) {
-                    aFilters = [];
-                }
-                let odataModel = oDataServices.getModel();
-                odataModel.read("/AutomatismosSet", {
-                    success: resolve,
-                    error: reject,
-                    filters: aFilters
-                });
-            });
-        },
+		loadNovedadesAutomatismos: function (aFilters) {
+			return new Promise((resolve, reject) => {
+				if (!aFilters) {
+					aFilters = [];
+				}
+				let odataModel = oDataServices.getModel();
+				odataModel.read("/AutomatismosSet", {
+					success: resolve,
+					error: reject,
+					filters: aFilters
+				});
+			});
+		},
 
 		saveLinea: function (data, onSuccessCallback, onErrorCallback) {
 			delete data.__metadata;
 			delete data.Penalidad;
-			data.Auth = data.Auth === "Si" ? "S" : "N" ;
+			data.Auth = data.Auth === "Si" ? "S" : "N";
 			data.MontoPenalidad = this.convertToPlainUSNumberString(data.MontoPenalidad);
 			data.MontoRemunPerdida = this.convertToPlainUSNumberString(data.MontoRemunPerdida);
 			data.UXTValor = this.convertToPlainUSNumberString(data.UXTValor);
@@ -103,7 +103,7 @@ sap.ui.define([
 			data.Longitud = this.convertToPlainUSNumberString(data.Longitud);
 			data.Rest = this.convertToPlainUSNumberString(data.Rest);
 			data.Tiempo = this.convertToPlainUSNumberString(data.Tiempo);
-			
+
 			var odataModel = oDataServices.getModel();
 			odataModel.create("/NovedadesLineasSet", data, {
 				success: onSuccessCallback,
@@ -111,15 +111,15 @@ sap.ui.define([
 			});
 		},
 		saveTransformador: function (data, onSuccessCallback, onErrorCallback) {
-			delete data.__metadata ;
-			delete data.Penalidad ;
+			delete data.__metadata;
+			delete data.Penalidad;
 			data.MontoPenalidad = this.convertToPlainUSNumberString(data.MontoPenalidad);
 			data.MontoRemunPerdida = this.convertToPlainUSNumberString(data.MontoRemunPerdida);
 			data.UXTValor = this.convertToPlainUSNumberString(data.UXTValor);
 			data.DIMA = this.convertToPlainUSNumberString(data.DIMA);
 			data.Potencia = data.Potencia.replace(",", ".");
-			data.Auth = data.Auth === "Si" ? "S" : "N" ;
-			data.Ens = data.Ens === "Si" ? "S" : "N" ;
+			data.Auth = data.Auth === "Si" ? "S" : "N";
+			data.Ens = data.Ens === "Si" ? "S" : "N";
 			data.Rest = this.convertToPlainUSNumberString(data.Rest);
 			data.Tiempo = this.convertToPlainUSNumberString(data.Tiempo);
 			var odataModel = oDataServices.getModel();
@@ -128,7 +128,7 @@ sap.ui.define([
 				error: onErrorCallback,
 			});
 		},
-		
+
 		saveEquipoReactivo: function (data, onSuccessCallback, onErrorCallback) {
 			delete data.__metadata;
 			delete data.Penalidad;
@@ -137,7 +137,7 @@ sap.ui.define([
 			data.UXTValor = this.convertToPlainUSNumberString(data.UXTValor);
 			data.DIMA = this.convertToPlainUSNumberString(data.DIMA);
 			data.Potencia = data.Potencia.replace(",", ".");
-			data.Auth = data.Auth === "Si" ? "S" : "N" ;
+			data.Auth = data.Auth === "Si" ? "S" : "N";
 			data.Rest = this.convertToPlainUSNumberString(data.Rest);
 			data.Tiempo = this.convertToPlainUSNumberString(data.Tiempo);
 			var odataModel = oDataServices.getModel();
@@ -146,11 +146,11 @@ sap.ui.define([
 				error: onErrorCallback,
 			});
 		},
-		
-		saveConexion: function (data, onSuccessCallback, onErrorCallback){
+
+		saveConexion: function (data, onSuccessCallback, onErrorCallback) {
 			delete data.__metadata
 			delete data.Penalidad
-			data.Auth = (data.Auth).toUpperCase() === "SI" ? "S" : "N" ;
+			data.Auth = (data.Auth).toUpperCase() === "SI" ? "S" : "N";
 			data.MontoPenalidad = this.convertToPlainUSNumberString(data.MontoPenalidad);
 			data.MontoRemunPerdida = this.convertToPlainUSNumberString(data.MontoRemunPerdida);
 			data.UXTValor = this.convertToPlainUSNumberString(data.UXTValor);
@@ -164,35 +164,38 @@ sap.ui.define([
 			});
 		},
 
-        saveAutomatismos: function (data, onSuccessCallback, onErrorCallback) {
-            delete data.CargoVariablex;
-            delete data.Formulax;
-            delete data.Totalx;
+		saveAutomatismos: function (data, onSuccessCallback, onErrorCallback) {
+			delete data.CargoVariablex;
+			delete data.Formulax;
+			delete data.Totalx;
 			delete data.CargoVariable;
 			//GQ 26.08
 			// data.CargoVariable = data.CargoVariable.replaceAll(".", "");
-            // data.CargoVariable = data.CargoVariable.replace(",", ".");
-            //data.CargoVariable = isNaN(parseFloat(data.CargoVariable)) ? "0.00" : data.CargoVariable;
-            data.Total = data.Total.replaceAll(".", "");
-            data.Total = data.Total.replace(",", ".");
-            //data.Total = isNaN(parseFloat(data.Total)) ? "0.00" : data.Total;
-            var odataModel = oDataServices.getModel();
-            odataModel.update(data.__metadata.id.substr(data.__metadata.id.lastIndexOf("/")), data, {
-                success: onSuccessCallback,
-                error: onErrorCallback,
-            });
-        },
+			// data.CargoVariable = data.CargoVariable.replace(",", ".");
+			//data.CargoVariable = isNaN(parseFloat(data.CargoVariable)) ? "0.00" : data.CargoVariable;
+			data.Total = data.Total.replaceAll(".", "");
+			data.Total = data.Total.replace(",", ".");
+			//data.Total = isNaN(parseFloat(data.Total)) ? "0.00" : data.Total;
+			var odataModel = oDataServices.getModel();
+
+		//	var url = `/AutomatismosSet(Empresa=${data.Empresa},Aniodeuso=${data.Aniodeuso},Mesdeuso=${data.Mesdeuso},CodAuto=${String(data.CodAuto).padStart(10, "0")})`;
+
+			odataModel.update(data.__metadata.id.substr(data.__metadata.id.lastIndexOf("/")), data, {
+					success: onSuccessCallback,
+				error: onErrorCallback
+			});
+		},
 		convertToPlainUSNumberString: function (europeanStr) {
 			if (!europeanStr) return "";
-		
+
 			// Eliminar separadores de miles (puntos)
 			// Reemplazar la coma decimal por punto
 			const plainUSStr = europeanStr.replaceAll(".", "").replace(",", ".");
-		
+
 			return plainUSStr;
 		}
-		
-		
-        
+
+
+
 	};
 });

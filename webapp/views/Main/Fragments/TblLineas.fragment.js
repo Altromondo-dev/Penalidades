@@ -22,7 +22,7 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblLin
 						width: "100%"
 					},
 					column: {
-						label: "Id Camessa"
+						label: "Id Pagotran"
 					}
 				}),
 				oController.createColumn("Tplnr", sap.m.Input, "value", "lineasTable", {

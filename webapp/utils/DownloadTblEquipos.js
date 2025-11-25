@@ -22,7 +22,7 @@ sap.ui.define([
 						content: "{IdNovedad}"
 					}
 				}, {
-					name: "ID Cammesa",
+					name: "ID Pagotran",
 					template: {
 						content: "{Id_Cammesa}"
 					}

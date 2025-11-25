@@ -9,7 +9,7 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
             showHeader: false,
             backgroundDesign: sap.m.PageBackgroundDesign.Solid,
             busy: "{/busy}",
-             floatingFooter: true,  
+            floatingFooter: true,
             content: [
                 // Search form
                 new sap.ui.layout.VerticalLayout({
@@ -79,7 +79,10 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
                                             }
                                         })
                                     ]
-                                })
+                                }), new sap.m.VBox({
+                                    items: [
+                                        new sap.m.Text({ text: "V{appCurrentInfo>/version}" })]
+                                }).addStyleClass("Version")
                             ]
                         }).addStyleClass("sapUiSmallMarginBeginEnd sapUiSmallMarginTopBottom")
                     ]
@@ -100,8 +103,8 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
                             icon: "sap-icon://save",
                             type: sap.m.ButtonType.Emphasized,
                             iconFirst: true,
-                            text: "{i18n>Guardar}",
-                            tooltip: "{i18n>Guardar}",
+                            text: "{i18n>Guardar}..",
+                            tooltip: "{i18n>Guardar.}",
                             visible: "{=${/saveMode} || ${/editMode}}",
                             press: [oController.onSaveTable, oController]
                         }),
@@ -206,14 +209,14 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
                     ]
                 })
             ],
-                   footer: new sap.m.OverflowToolbar({
-  // opcional: que “flote” sobre el contenido
-  design: sap.m.ToolbarDesign.Transparent,
-  content: [
-    new sap.m.ToolbarSpacer(),
-    new sap.m.Text({ text: "V{appCurrentInfo>/version}" })
-  ]
-})
+            //                    footer: new sap.m.OverflowToolbar({
+            //   // opcional: que “flote” sobre el contenido
+            //   design: sap.m.ToolbarDesign.Transparent,
+            //   content: [
+            //     new sap.m.ToolbarSpacer(),
+            //     new sap.m.Text({ text: "V{appCurrentInfo>/version}" })
+            //   ]
+            // })
         });
     }
 });

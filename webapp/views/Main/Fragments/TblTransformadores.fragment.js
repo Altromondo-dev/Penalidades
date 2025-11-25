@@ -16,7 +16,7 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblTra
 				}),
 				oController.createTextColumn("Id_Cammesa", sap.m.Input, "value", "transformadoresTable", {
 					input: { width: "100%" },
-					column: { label: "Id Camessa" }
+					column: { label: "Id Pagotran" }
 				}),
 				oController.createColumn("Tplnr", sap.m.Input, "value", "transformadoresTable", {
 					input: { width: "100%" },

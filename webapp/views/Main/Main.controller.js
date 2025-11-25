@@ -514,6 +514,8 @@ sap.ui.define([
 		},
 
 		onSaveTable: function () {
+
+			debugger; 
 			var pageModel = this.getView().getModel();
 			pageModel.setProperty("/editMode", false);
 			pageModel.setProperty("/saveMode", false);
@@ -537,6 +539,7 @@ sap.ui.define([
 							NovedadService.saveConexion(obj, resolve, reject);
 							break;
 						case "automatismosTable":
+							debugger; 
 							NovedadService.saveAutomatismos(obj, resolve, reject);
 							break;
 					}
@@ -1182,12 +1185,12 @@ sap.ui.define([
 				// 	value1: oStartDate.getFullYear().toString()
 				// }));
 				aFilters.push(new sap.ui.model.Filter({
-					path: "MesDeUso",
+					path: "Mesdeuso",
 					operator: sap.ui.model.FilterOperator.EQ,
 					value1: oStartDate.getMonth() < 9 ? "0" + (oStartDate.getMonth() + 1) : (oStartDate.getMonth() + 1).toString()
 				}));
 				aFilters.push(new sap.ui.model.Filter({
-					path: "AnioDeUso",
+					path: "Aniodeuso",
 					operator: sap.ui.model.FilterOperator.EQ,
 					value1: oStartDate.getFullYear().toString()
 				}));
@@ -1284,7 +1287,8 @@ sap.ui.define([
 				this.getView().getModel().setProperty("/busy", true);
 				AsientosService.marcarFlag(PREVISIONAL, oFilters.Desde, oFilters.Hasta, this.society).then((oResponse) => {
 					this.getView().getModel().setProperty("/busy", false);
-					MessageBoxHelper.showAlert("Asientos Previsionales proceso OK", "Operación realizada correctamente");
+					// MessageBoxHelper.showAlert("Asientos Previsionales proceso OK", "Operación realizada correctamente");
+					MessageBoxHelper.showAlert("Descarga de Asientos Previsionales", "Operación realizada correctamente")
 				}, (oError) => {
 					this.getView().getModel().setProperty("/busy", false);
 					let sMsg = "";
@@ -1306,7 +1310,8 @@ sap.ui.define([
 				this.getView().getModel().setProperty("/busy", true);
 				AsientosService.marcarFlag(DEFINITIVO, oFilters.Desde, oFilters.Hasta, this.society).then((oResponse) => {
 					this.getView().getModel().setProperty("/busy", false);
-					MessageBoxHelper.showAlert("Asientos Definitivos proceso OK", "Operación realizada correctamente");
+					//MessageBoxHelper.showAlert("Asientos Definitivos proceso OK", "Operación realizada correctamente");
+					MessageBoxHelper.showAlert("Descarga de Asientos Definitivos", "Operación realizada correctamente")
 				}, (oError) => {
 					this.getView().getModel().setProperty("/busy", false);
 					let sMsg = "";
@@ -1328,7 +1333,8 @@ sap.ui.define([
 				this.getView().getModel().setProperty("/busy", true);
 				AsientosService.marcarFlag(CONFIRMAR_PREVISIONAL, oFilters.Desde, oFilters.Hasta, this.society).then((oResponse) => {
 					this.getView().getModel().setProperty("/busy", false);
-					MessageBoxHelper.showAlert("Confirmar Previsional proceso OK", "Operación realizada correctamente");
+					//MessageBoxHelper.showAlert("Confirmar Previsional proceso OK", "Operación realizada correctamente");
+						MessageBoxHelper.showAlert("Calculo Previsional", "Operación realizada correctamente");
 					this.search();
 				}, (oError) => {
 					this.getView().getModel().setProperty("/busy", false);
@@ -1351,7 +1357,8 @@ sap.ui.define([
 				this.getView().getModel().setProperty("/busy", true);
 				AsientosService.marcarFlag(CONFIRMAR_DEFINITIVO, oFilters.Desde, oFilters.Hasta, this.society).then((oResponse) => {
 					this.getView().getModel().setProperty("/busy", false);
-					MessageBoxHelper.showAlert("Confirmar Definitivo proceso OK", "Operación realizada correctamente");
+					//MessageBoxHelper.showAlert("Confirmar Definitivo proceso OK", "Operación realizada correctamente");
+						MessageBoxHelper.showAlert("Confirmacion GDM Cammesa", "Operación realizada correctamente");
 				}, (oError) => {
 					this.getView().getModel().setProperty("/busy", false);
 					let sMsg = "";
@@ -1392,7 +1399,7 @@ sap.ui.define([
 			const mCampos = {
 				Stand: "Stand",
 				IdNovedad: "IdNovedad",
-				IdCamessa: "Id_Cammesa",
+				IdCamessa: "Id_Pagotran",
 				Tplnr: "Tplnr",
 				Longitud: "Longitud",
 				Clpenaliza: "Clpenaliza",
