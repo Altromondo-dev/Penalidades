@@ -202,6 +202,7 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
                             icon: "sap-icon://developer-settings",
                             key: "automatismosTable",
                             design: "Horizontal",
+                            visible: "{= ${Society>/Code} === '100' }",
                             content: [
                                 sap.ui.jsfragment("TblAutomatismos", "Transener.Operaciones.Penalidades.views.Main.Fragments.TblAutomatismos", oController)
                             ]

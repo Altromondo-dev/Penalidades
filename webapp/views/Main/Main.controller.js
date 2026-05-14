@@ -66,6 +66,9 @@ sap.ui.define([
 			// Filter model
 			var oFiltersModel = new sap.ui.model.json.JSONModel();
 			this.getView().setModel(oFiltersModel, "Filters");
+			// Society model (empresa del usuario)
+			var oSocietyModel = new sap.ui.model.json.JSONModel({ Code: "" });
+			this.getView().setModel(oSocietyModel, "Society");
 			// Load services
 			OperacionesServices.loadServices();
 
@@ -388,6 +391,7 @@ sap.ui.define([
 						that.initSociety();
 					} else {
 						that.society = empresa;
+						that.getView().getModel("Society").setProperty("/Code", empresa);
 						that.onAfterEmpresa();
 					}
 				},
@@ -450,6 +454,7 @@ sap.ui.define([
 			var society = this.dialogSociety.getModel("Society").getData().Code;
 			if (society !== "" && typeof society !== "undefined") {
 				this.society = society;
+				this.getView().getModel("Society").setProperty("/Code", society);
 				this.onAfterEmpresa();
 				this.dialogSociety.close();
 			} else {
