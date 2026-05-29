@@ -19,15 +19,15 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblAut
                         width: "100%"
                     }
                 }),
-                oController.createTextColumn("AnioDeUso", sap.m.Input, "value", "automatismosTable", {
+                oController.createTextColumn("Aniodeuso", sap.m.Input, "value", "automatismosTable", {
                     text: {
                         text: {
-                            parts: ["PenalidadData>MesDeUso", "PenalidadData>AnioDeUso"],
+                            parts: ["PenalidadData>Mesdeuso", "PenalidadData>Aniodeuso"],
                             formatter: oController.formatAnioMes
                         }
                     },
                     column: {
-                        label: "Mes/Año de uso"
+                        label: "{i18n>AnioDeUso}"
                     }
                 }),
                 oController.createColumn("CargoVariable", sap.m.Input, "value", "automatismosTable", {

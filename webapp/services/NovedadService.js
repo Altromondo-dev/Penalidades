@@ -103,6 +103,7 @@ sap.ui.define([
 			data.Longitud = this.convertToPlainUSNumberString(data.Longitud);
 			data.Rest = this.convertToPlainUSNumberString(data.Rest);
 			data.Tiempo = this.convertToPlainUSNumberString(data.Tiempo);
+			data.Supervision = this.convertToPlainUSNumberString(data.Supervision);
 			
 			var odataModel = oDataServices.getModel();
 			odataModel.create("/NovedadesLineasSet", data, {
@@ -122,6 +123,7 @@ sap.ui.define([
 			data.Ens = data.Ens === "Si" ? "S" : "N" ;
 			data.Rest = this.convertToPlainUSNumberString(data.Rest);
 			data.Tiempo = this.convertToPlainUSNumberString(data.Tiempo);
+			data.Supervision = this.convertToPlainUSNumberString(data.Supervision);
 			var odataModel = oDataServices.getModel();
 			odataModel.create("/NovedadesTransformadoresSet", data, {
 				success: onSuccessCallback,
@@ -140,6 +142,7 @@ sap.ui.define([
 			data.Auth = data.Auth === "Si" ? "S" : "N" ;
 			data.Rest = this.convertToPlainUSNumberString(data.Rest);
 			data.Tiempo = this.convertToPlainUSNumberString(data.Tiempo);
+			data.Supervision = this.convertToPlainUSNumberString(data.Supervision);
 			var odataModel = oDataServices.getModel();
 			odataModel.create("/NovedadesReactivosSet", data, {
 				success: onSuccessCallback,
@@ -156,6 +159,7 @@ sap.ui.define([
 			data.UXTValor = this.convertToPlainUSNumberString(data.UXTValor);
 			data.DIMA = this.convertToPlainUSNumberString(data.DIMA);
 			data.Tiempo = this.convertToPlainUSNumberString(data.Tiempo);
+			data.Supervision = this.convertToPlainUSNumberString(data.Supervision);
 			// data.Auth = data.Auth === "Si" ? "S" : "N" ;
 			var odataModel = oDataServices.getModel();
 			odataModel.create("/NovedadesConexionesSet", data, {
@@ -170,7 +174,7 @@ sap.ui.define([
             delete data.Totalx;
 			delete data.CargoVariable;
 			//GQ 26.08
-			// data.CargoVariable = data.CargoVariable.replaceAll(".", "");
+            // data.CargoVariable = data.CargoVariable.replaceAll(".", "");
             // data.CargoVariable = data.CargoVariable.replace(",", ".");
             //data.CargoVariable = isNaN(parseFloat(data.CargoVariable)) ? "0.00" : data.CargoVariable;
             data.Total = data.Total.replaceAll(".", "");
@@ -183,12 +187,14 @@ sap.ui.define([
             });
         },
 		convertToPlainUSNumberString: function (europeanStr) {
-			if (!europeanStr) return "";
-		
+			if (europeanStr === undefined || europeanStr === null) return "";
+
+			const sValue = europeanStr.toString();
+
 			// Eliminar separadores de miles (puntos)
 			// Reemplazar la coma decimal por punto
-			const plainUSStr = europeanStr.replaceAll(".", "").replace(",", ".");
-		
+			const plainUSStr = sValue.replaceAll(".", "").replace(",", ".");
+
 			return plainUSStr;
 		}
 		

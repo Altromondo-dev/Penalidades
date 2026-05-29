@@ -336,6 +336,20 @@ sap.ui.define([
 			}, sap.ui.getCore().getConfiguration().getLocale());
 			return oFloatNumberFormat.format(value);
 		},
+		floatFormat3: function (value) {
+			if (value === undefined || value === null || value === "") {
+				return value;
+			}
+			var oFloatNumberFormat = NumberFormat.getFloatInstance({
+				groupingEnabled: true,
+				groupingSeparator: ".",
+				maxFractionDigits: 3,
+				minFractionDigits: 3,
+				decimalSeparator: ","
+			}, sap.ui.getCore().getConfiguration().getLocale());
+			var nValue = Number(value);
+			return isNaN(nValue) ? value : oFloatNumberFormat.format(nValue);
+		},
 
 		formatCurrency: function (amount, currencyKey) {
 			return FormatHelper.formatCurrency(amount, currencyKey);
@@ -362,8 +376,22 @@ sap.ui.define([
 			return FormatHelper.formatTime(time);
 		},
 
-		formatAnioMes: function (sMesDeUso, sAnioDeUso) {
-			return sMesDeUso + "/" + sAnioDeUso;
+		formatAnioMes: function (sMesdeuso, sAniodeuso) {
+			return sMesdeuso + "/" + sAniodeuso;
+		},
+
+		formatAutoName: function (CodAuto) {
+			const autos = {
+				"1": "DAG NEA - 237KE",
+				"2": "DAG COMAHUE - 137KE",
+				"3": "DAT-EZ-RD EII - 253KE",
+				"4": "DAG NOA",
+				"5": "DAG GRAN MENDOZA",
+				"6": "SMO - 217KE",
+				"7": "SSAA CERRITO DE LA COSTA"
+			};
+
+			return autos[String(CodAuto)] || CodAuto || "";
 		},
 	formatAutoName: function (CodAuto) {
     const autos = {
@@ -975,6 +1003,7 @@ sap.ui.define([
 					el.Tiempo = that.floatFormat(el.Tiempo);
 					el.Rest = that.floatFormat(el.Rest);
 					el.Longitud = that.floatFormat(el.Longitud);
+					el.Supervision = that.floatFormat3(el.Supervision);
 					el.Auth = el.Auth === "S" ? "Si" : "No";
 				});
 				jsonModel.setProperty("/PenalidadesLineas", results);
@@ -1042,6 +1071,7 @@ sap.ui.define([
 					//Issue 28 - cambio formato tiempo, km y rest
 					el.Tiempo = that.floatFormat(el.Tiempo);
 					el.Rest = that.floatFormat(el.Rest);
+					el.Supervision = that.floatFormat3(el.Supervision);
 					el.Auth = el.Auth === "S" ? "Si" : "No";
 					el.Ens = el.Ens === "S" ? "Si" : "No";
 				});
@@ -1099,6 +1129,7 @@ sap.ui.define([
 					//Issue 28 - cambio formato tiempo, km y rest
 					el.Tiempo = that.floatFormat(el.Tiempo);
 					el.Rest = that.floatFormat(el.Rest);
+					el.Supervision = that.floatFormat3(el.Supervision);
 					el.Auth = el.Auth === "S" ? "Si" : "No";
 				});
 				jsonModel.setProperty("/PenalidadesEquipos", results);
@@ -1154,6 +1185,7 @@ sap.ui.define([
 					//Issue 28 - cambio formato tiempo, km y rest
 					el.Tiempo = that.floatFormat(el.Tiempo);
 					//el.Rest = that.floatFormat(el.Rest);
+					el.Supervision = that.floatFormat3(el.Supervision);
 					el.Auth = el.Auth === "S" ? "Si" : "No";
 				});
 				jsonModel.setProperty("/PenalidadesConexiones", results);
@@ -1172,22 +1204,22 @@ sap.ui.define([
 			})];
 			if (oStartDate) {
 				// aFilters.push(new sap.ui.model.Filter({
-				// 	path: "MesDeUso",
+				// 	path: "Mesdeuso",
 				// 	operator: sap.ui.model.FilterOperator.EQ,
 				// 	value1: oStartDate.getMonth() < 9 ? "0" + (oStartDate.getMonth() + 1) : (oStartDate.getMonth() + 1).toString()
 				// }));
 				// aFilters.push(new sap.ui.model.Filter({
-				// 	path: "AnioDeUso",
+				// 	path: "Aniodeuso",
 				// 	operator: sap.ui.model.FilterOperator.EQ,
 				// 	value1: oStartDate.getFullYear().toString()
 				// }));
 				aFilters.push(new sap.ui.model.Filter({
-					path: "MesDeUso",
+					path: "Mesdeuso",
 					operator: sap.ui.model.FilterOperator.EQ,
 					value1: oStartDate.getMonth() < 9 ? "0" + (oStartDate.getMonth() + 1) : (oStartDate.getMonth() + 1).toString()
 				}));
 				aFilters.push(new sap.ui.model.Filter({
-					path: "AnioDeUso",
+					path: "Aniodeuso",
 					operator: sap.ui.model.FilterOperator.EQ,
 					value1: oStartDate.getFullYear().toString()
 				}));
@@ -1284,7 +1316,7 @@ sap.ui.define([
 				this.getView().getModel().setProperty("/busy", true);
 				AsientosService.marcarFlag(PREVISIONAL, oFilters.Desde, oFilters.Hasta, this.society).then((oResponse) => {
 					this.getView().getModel().setProperty("/busy", false);
-					MessageBoxHelper.showAlert("Asientos Previsionales proceso OK", "Operación realizada correctamente");
+					MessageBoxHelper.showAlert("Asientos Previsionales", "Operación realizada correctamente");
 				}, (oError) => {
 					this.getView().getModel().setProperty("/busy", false);
 					let sMsg = "";
@@ -1306,7 +1338,7 @@ sap.ui.define([
 				this.getView().getModel().setProperty("/busy", true);
 				AsientosService.marcarFlag(DEFINITIVO, oFilters.Desde, oFilters.Hasta, this.society).then((oResponse) => {
 					this.getView().getModel().setProperty("/busy", false);
-					MessageBoxHelper.showAlert("Asientos Definitivos proceso OK", "Operación realizada correctamente");
+					MessageBoxHelper.showAlert("Asientos Definitivos", "Operación realizada correctamente");
 				}, (oError) => {
 					this.getView().getModel().setProperty("/busy", false);
 					let sMsg = "";
@@ -1328,7 +1360,7 @@ sap.ui.define([
 				this.getView().getModel().setProperty("/busy", true);
 				AsientosService.marcarFlag(CONFIRMAR_PREVISIONAL, oFilters.Desde, oFilters.Hasta, this.society).then((oResponse) => {
 					this.getView().getModel().setProperty("/busy", false);
-					MessageBoxHelper.showAlert("Confirmar Previsional proceso OK", "Operación realizada correctamente");
+					MessageBoxHelper.showAlert("Calculo Previsional", "Operación realizada correctamente");
 					this.search();
 				}, (oError) => {
 					this.getView().getModel().setProperty("/busy", false);
@@ -1351,7 +1383,7 @@ sap.ui.define([
 				this.getView().getModel().setProperty("/busy", true);
 				AsientosService.marcarFlag(CONFIRMAR_DEFINITIVO, oFilters.Desde, oFilters.Hasta, this.society).then((oResponse) => {
 					this.getView().getModel().setProperty("/busy", false);
-					MessageBoxHelper.showAlert("Confirmar Definitivo proceso OK", "Operación realizada correctamente");
+					MessageBoxHelper.showAlert("Confirmación GDM Cammesa", "Operación realizada correctamente");
 				}, (oError) => {
 					this.getView().getModel().setProperty("/busy", false);
 					let sMsg = "";
@@ -1558,6 +1590,29 @@ sap.ui.define([
 				decimalSeparator: ",",
 				minFractionDigits: 2,
 				maxFractionDigits: 2
+			});
+
+			const sFormatted = oFloatFormatter.format(fValue);
+
+			oInput.setValue(sFormatted);
+		},
+		formatInputAsFloatEU3: function (oEvent) {
+			const oInput = oEvent.getSource();
+			let sValue = oInput.getValue();
+
+			// Quitar puntos (agrupadores de miles) y reemplazar coma por punto (para parsear)
+			let sClean = sValue.replace(/\./g, "").replace(",", ".");
+			let fValue = parseFloat(sClean);
+
+			if (isNaN(fValue)) return;
+
+			// Formatear con 3 decimales estilo europeo
+			const oFloatFormatter = sap.ui.core.format.NumberFormat.getFloatInstance({
+				groupingEnabled: true,
+				groupingSeparator: ".",
+				decimalSeparator: ",",
+				minFractionDigits: 3,
+				maxFractionDigits: 3
 			});
 
 			const sFormatted = oFloatFormatter.format(fValue);

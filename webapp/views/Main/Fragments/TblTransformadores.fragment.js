@@ -16,7 +16,7 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblTra
 				}),
 				oController.createTextColumn("Id_Cammesa", sap.m.Input, "value", "transformadoresTable", {
 					input: { width: "100%" },
-					column: { label: "Id Camessa" }
+					column: { label: "Id PagoTran" }
 				}),
 				oController.createColumn("Tplnr", sap.m.Input, "value", "transformadoresTable", {
 					input: { width: "100%" },
@@ -78,6 +78,16 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblTra
 				oController.createColumn("MontoRemunPerdida", sap.m.Input, "value", "transformadoresTable", {
 					class: { width: "100%", change: oController.formatInputAsFloatEU.bind(oController) },
 					text: { text: { path: "PenalidadData>MontoRemunPerdida" } }
+				}),
+				oController.createColumn("Supervision", sap.m.Input, "value", "transformadoresTable", {
+					input: { width: "100%", change: oController.formatInputAsFloatEU3.bind(oController) },
+					text: {
+						text: {
+							path: "PenalidadData>Supervision",
+							formatter: oController.floatFormat3
+						}
+					},
+					column: { label: "Supervision" }
 				}),
 				oController.createColumn("ManualPerd", sap.m.CheckBox, "selected", "transformadoresTable", {
 					input: { width: "100%" },

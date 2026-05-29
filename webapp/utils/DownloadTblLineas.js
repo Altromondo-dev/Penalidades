@@ -23,7 +23,7 @@ sap.ui.define([
 						content: "{IdNovedad}"
 					}
 				}, {
-					name: "ID Cammesa",
+					name: "Id PagoTran",
 					template: {
 						content: "{Id_Cammesa}"
 					}
@@ -113,6 +113,11 @@ sap.ui.define([
 					name: "Incremento DIMA",
 					template: {
 						content: "{DIMA}"
+					}
+				}, {
+					name: "Supervision",
+					template: {
+						content: "{Supervision}"
 					}
 				}, {
 					name: "Region",

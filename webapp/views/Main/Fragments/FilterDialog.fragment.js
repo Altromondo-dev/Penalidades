@@ -30,8 +30,8 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.Filter
                   fields: [new sap.m.Input({ value: "{filterModel>/IdNovedad}", placeholder: "Ingrese Id Novedad" })]
                 }),
                 new sap.ui.layout.form.FormElement({
-                  label: "Id Camessa",
-                  fields: [new sap.m.Input({ value: "{filterModel>/IdCamessa}", placeholder: "Ingrese Id Camessa" })]
+                  label: "Id PagoTran",
+                  fields: [new sap.m.Input({ value: "{filterModel>/IdCamessa}", placeholder: "Ingrese Id PagoTran" })]
                 }),
                 new sap.ui.layout.form.FormElement({
                   label: "Estacion",

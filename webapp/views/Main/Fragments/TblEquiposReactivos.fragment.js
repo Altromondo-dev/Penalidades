@@ -22,7 +22,7 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblEqu
 						width: "100%"
 					},
 					column: {
-						label: "Id Camessa"
+						label: "Id PagoTran"
 					}
 				}),
 				oController.createColumn("Tplnr", sap.m.Input, "value", "equiposReactivosTable", {
@@ -133,6 +133,21 @@ sap.ui.jsfragment("Transener.Operaciones.Penalidades.views.Main.Fragments.TblEqu
 						text: {
 							path: "PenalidadData>MontoRemunPerdida"
 						}
+					}
+				}),
+				oController.createColumn("Supervision", sap.m.Input, "value", "equiposReactivosTable", {
+					input: {
+						width: "100%",
+						change: oController.formatInputAsFloatEU3.bind(oController)
+					},
+					text: {
+						text: {
+							path: "PenalidadData>Supervision",
+							formatter: oController.floatFormat3
+						}
+					},
+					column: {
+						label: "Supervision"
 					}
 				}),
 				oController.createColumn("ManualPerd", sap.m.CheckBox, "selected", "equiposReactivosTable", {

@@ -79,6 +79,19 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
                                             }
                                         })
                                     ]
+                                }),
+                                new sap.m.VBox({
+                                    layoutData: new sap.ui.layout.GridData({
+                                        span: "XL2 L2 M4 S12",
+                                        hAlign: "End"
+                                    }),
+                                    items: [
+                                        new sap.m.Label({ text: "" }),
+                                        new sap.m.Text({
+                                            text: "V{appCurrentInfo>/version}",
+                                            textAlign: "End"
+                                        }).addStyleClass("sapUiTinyMarginEnd")
+                                    ]
                                 })
                             ]
                         }).addStyleClass("sapUiSmallMarginBeginEnd sapUiSmallMarginTopBottom")
@@ -208,6 +221,7 @@ sap.ui.jsview("Transener.Operaciones.Penalidades.views.Main.Main", {
             ],
                    footer: new sap.m.OverflowToolbar({
   // opcional: que “flote” sobre el contenido
+  visible: false, // ocultamos la barra de versión para PRD sin eliminarla
   design: sap.m.ToolbarDesign.Transparent,
   content: [
     new sap.m.ToolbarSpacer(),
