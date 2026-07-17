@@ -542,6 +542,7 @@ sap.ui.define([
 		},
 
 		onSaveTable: function () {
+			var that = this;
 			var pageModel = this.getView().getModel();
 			pageModel.setProperty("/editMode", false);
 			pageModel.setProperty("/saveMode", false);
@@ -607,10 +608,13 @@ sap.ui.define([
 				} else {
 					MessageBoxHelper.showAlert("Grabado", "ChangesSaved");
 				}
-				pageModel.setProperty("/busy", false);
+				// Recargar las tablas SOLO despues de confirmar los guardados en backend.
+				// Antes this.loadTables() se llamaba fuera del .then(), disparando la
+				// recarga (GET) antes de terminar los create (POST): la UI mostraba datos
+				// viejos y no reflejaba las tildes manuales (ManualPena/ManualPerd) ni los
+				// montos guardados. loadTables() resetea /busy en sus callbacks.
+				that.loadTables();
 			});
-
-			this.loadTables();
 		},
 
 		onEnterRowManually: function () {
